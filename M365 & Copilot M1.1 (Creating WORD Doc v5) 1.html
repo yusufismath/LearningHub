@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M1.1 Word + Copilot: Creating Your WORD Document | IFG Learning Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ifg-gold: #D4A84B;
+            --ifg-gold-light: #F0E6D0;
+            --ifg-navy: #1A2744;
+            --ms-blue: #0078D4;
+            --word-blue: #2B579A;
+            --ribbon-bg: #F3F3F3;
+            --text-dark: #1F2937;
+            --text-muted: #6B7280;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #E6E6E6;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== WHITE HEADER WITH GOLD BORDER ========== */
+        .header {
+            background: white;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            border-bottom: 3px solid var(--ifg-gold);
+            min-height: 52px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ifg-logo {
+            height: 38px;
+            width: auto;
+        }
+
+        .header-divider {
+            width: 2px;
+            height: 30px;
+            background: var(--ifg-gold);
+        }
+
+        .track-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .track-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--ifg-navy);
+            letter-spacing: 0.3px;
+        }
+
+        .track-subtitle {
+            font-size: 0.7rem;
+            color: var(--ifg-gold);
+            font-weight: 600;
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .step-indicator {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .module-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ifg-navy);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .module-badge {
+            background: var(--ifg-gold);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10B981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ========== MESSAGE BAR ========== */
+        .message-bar {
+            background: linear-gradient(90deg, #FFFDF5 0%, #FFF9E6 100%);
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #E8D9A0;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .message-icon {
+            font-size: 1rem;
+        }
+
+        .message-text {
+            font-size: 0.85rem;
+            color: #5D4E37;
+            font-weight: 500;
+        }
+
+        .control-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .progress-bar {
+            width: 100px;
+            height: 6px;
+            background: #E0D8C0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--ifg-gold);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-size: 0.75rem;
+            color: #666;
+            font-weight: 600;
+            min-width: 32px;
+        }
+
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--ifg-gold);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #C49A3D;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #E8E8E8;
+            color: #555;
+            border: 1px solid #CCC;
+        }
+
+        .btn-secondary:hover {
+            background: #D8D8D8;
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ========== WORD SIMULATION AREA ========== */
+        .word-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #E6E6E6;
+            overflow: hidden;
+        }
+
+        /* Word Title Bar */
+        .word-titlebar {
+            background: var(--word-blue);
+            color: white;
+            padding: 3px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.75rem;
+        }
+
+        .titlebar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .word-icon {
+            width: 16px;
+            height: 16px;
+            background: white;
+            color: var(--word-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.65rem;
+            border-radius: 2px;
+        }
+
+        .autosave-toggle {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+        }
+
+        .toggle-switch {
+            width: 28px;
+            height: 14px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 7px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .toggle-switch.on {
+            background: #4CAF50;
+        }
+
+        .toggle-knob {
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s;
+        }
+
+        .toggle-switch.on .toggle-knob {
+            left: 16px;
+        }
+
+        .doc-title {
+            font-weight: 500;
+        }
+
+        .titlebar-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-box {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 3px;
+            padding: 4px 24px 4px 10px;
+            color: white;
+            font-size: 0.72rem;
+            width: 240px;
+            text-align: center;
+        }
+
+        .search-box::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .titlebar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .win-btn {
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .win-btn:hover {
+            opacity: 1;
+        }
+
+        /* Word Ribbon */
+        .word-ribbon {
+            background: var(--ribbon-bg);
+            border-bottom: 1px solid #D1D1D1;
+        }
+
+        .ribbon-tabs {
+            display: flex;
+            gap: 0;
+            padding: 0 8px;
+            background: white;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .ribbon-tab {
+            padding: 5px 14px;
+            font-size: 0.78rem;
+            color: #444;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .ribbon-tab:hover {
+            background: #F0F0F0;
+        }
+
+        .ribbon-tab.active {
+            color: var(--ms-blue);
+            border-bottom-color: var(--ms-blue);
+        }
+
+        .ribbon-content {
+            display: flex;
+            align-items: center;
+            padding: 6px 12px;
+            gap: 12px;
+        }
+
+        .ribbon-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 10px;
+            border-right: 1px solid #E0E0E0;
+        }
+
+        .ribbon-group:last-child {
+            border-right: none;
+        }
+
+        .ribbon-group-items {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .ribbon-group-label {
+            font-size: 0.6rem;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .ribbon-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4px 8px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 0.65rem;
+            color: #444;
+            gap: 2px;
+        }
+
+        .ribbon-btn:hover {
+            background: #E0E0E0;
+        }
+
+        .ribbon-btn-icon {
+            font-size: 1.1rem;
+        }
+
+        .font-selector {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .font-dropdown {
+            padding: 3px 6px;
+            font-size: 0.72rem;
+            border: 1px solid #CCC;
+            border-radius: 2px;
+            background: white;
+        }
+
+        .format-btns {
+            display: flex;
+            gap: 2px;
+        }
+
+        .format-btn {
+            width: 26px;
+            height: 26px;
+            border: 1px solid transparent;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.8rem;
+            border-radius: 2px;
+        }
+
+        .format-btn:hover {
+            background: #E0E0E0;
+            border-color: #CCC;
+        }
+
+        .style-btns {
+            display: flex;
+            gap: 4px;
+        }
+
+        .style-btn {
+            padding: 4px 12px;
+            font-size: 0.72rem;
+            border: 1px solid #D0D0D0;
+            background: white;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .style-btn:hover {
+            background: #F0F0F0;
+        }
+
+        .style-btn.active {
+            background: #E8F0F8;
+            border-color: var(--ms-blue);
+        }
+
+        /* Copilot Button - Authentic Pinwheel Design */
+        .copilot-ribbon-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: white;
+            border: 1px solid #D0D0D0;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .copilot-ribbon-btn:hover {
+            background: #F5F5F5;
+            border-color: #A0A0A0;
+        }
+
+        .copilot-ribbon-btn.highlight {
+            animation: copilotPulse 1.5s infinite;
+            box-shadow: 0 0 0 3px rgba(212, 168, 75, 0.4);
+        }
+
+        @keyframes copilotPulse {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(212, 168, 75, 0.4); }
+            50% { box-shadow: 0 0 0 6px rgba(212, 168, 75, 0.2); }
+        }
+
+        /* Authentic 4-color Copilot Pinwheel Icon */
+        .copilot-pinwheel {
+            width: 20px;
+            height: 20px;
+            position: relative;
+        }
+
+        .copilot-pinwheel svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .copilot-ribbon-text {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Document Area */
+        .word-main {
+            flex: 1;
+            display: flex;
+            background: #E6E6E6;
+            overflow: hidden;
+        }
+
+        .document-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .document-page {
+            width: 100%;
+            max-width: 720px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            padding: 36px 48px;
+            min-height: 450px;
+            position: relative;
+        }
+
+        /* Copilot Prompt Bar - ENLARGED */
+        .copilot-prompt-bar {
+            display: none;
+            background: #FAFAFA;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .copilot-prompt-bar.visible {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .prompt-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .prompt-header .copilot-pinwheel {
+            width: 22px;
+            height: 22px;
+        }
+
+        .prompt-header-text {
+            font-size: 0.9rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .prompt-input-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            border: 1px solid #D0D0D0;
+            border-radius: 8px;
+            padding: 12px 16px;
+        }
+
+        .prompt-plus {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .prompt-input {
+            flex: 1;
+            border: none;
+            font-size: 0.95rem;
+            color: #333;
+            outline: none;
+            min-width: 400px;
+        }
+
+        .prompt-input::placeholder {
+            color: #999;
+        }
+
+        .prompt-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .prompt-action-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .prompt-action-btn:hover {
+            background: #F0F0F0;
+        }
+
+        /* Generated Content */
+        .generated-content {
+            display: none;
+        }
+
+        .generated-content.visible {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .doc-title-text {
+            font-size: 1.5rem;
+            color: var(--word-blue);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .doc-subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .doc-field {
+            margin-bottom: 14px;
+        }
+
+        .doc-field-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .doc-paragraph {
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 14px;
+        }
+
+        .doc-signature {
+            margin-top: 24px;
+        }
+
+        .doc-signature p {
+            margin: 3px 0;
+            color: #555;
+        }
+
+        .doc-placeholder {
+            color: #999;
+        }
+
+        /* Copilot Action Bar */
+        .copilot-action-bar {
+            display: none;
+            background: #F8F8F8;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin-top: 24px;
+        }
+
+        .copilot-action-bar.visible {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .action-bar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .draft-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .draft-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .draft-nav-btn {
+            width: 22px;
+            height: 22px;
+            border: 1px solid #CCC;
+            background: white;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+
+        .ai-disclaimer {
+            font-size: 0.75rem;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #DDD;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .feedback-btn:hover {
+            background: #F0F0F0;
+        }
+
+        .keep-btn {
+            background: var(--ms-blue);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .keep-btn:hover {
+            background: #106EBE;
+        }
+
+        .action-bar-bottom {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #E8E8E8;
+            padding-top: 12px;
+        }
+
+        .regenerate-btn, .discard-btn {
+            padding: 7px 14px;
+            border: 1px solid #DDD;
+            background: white;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .regenerate-btn:hover, .discard-btn:hover {
+            background: #F5F5F5;
+        }
+
+        .refine-input {
+            flex: 1;
+            padding: 8px 14px;
+            border: 1px solid #DDD;
+            border-radius: 4px;
+            font-size: 0.78rem;
+        }
+
+        .refine-input::placeholder {
+            color: #AAA;
+        }
+
+        /* Copilot Side Panel */
+        .copilot-panel {
+            width: 260px;
+            background: white;
+            border-left: 1px solid #E0E0E0;
+            display: none;
+            flex-direction: column;
+        }
+
+        .copilot-panel.visible {
+            display: flex;
+        }
+
+        .panel-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid #E8E8E8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .panel-close {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .panel-close:hover {
+            background: #F0F0F0;
+        }
+
+        .panel-content {
+            flex: 1;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .panel-prompt-text {
+            font-size: 0.95rem;
+            color: #555;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .panel-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #DDD;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .panel-input::placeholder {
+            color: #AAA;
+        }
+
+        /* Callout Tooltip */
+        .callout {
+            position: fixed;
+            background: var(--ifg-navy);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            max-width: 280px;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        }
+
+        .callout.visible {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .callout::after {
+            content: '';
+            position: absolute;
+            border: 8px solid transparent;
+        }
+
+        .callout.arrow-bottom::after {
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-top-color: var(--ifg-navy);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- WHITE HEADER WITH GOLD BORDER -->
+    <header class="header">
+        <div class="header-left">
+            <img src="data:image/webp;base64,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" alt="Interflour" class="ifg-logo">
+            <div class="header-divider"></div>
+            <div class="track-info">
+                <span class="track-title">M365 & Copilot Track</span>
+                <span class="track-subtitle">Learning Hub</span>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <span class="step-indicator">STEP <span id="stepNum">1</span> OF 8</span>
+            <span class="module-label">Word + Copilot</span>
+        </div>
+
+        <div class="header-right">
+            <div class="module-badge">Module 1.1</div>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>Ready</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MESSAGE BAR -->
+    <div class="message-bar">
+        <div class="message-content">
+            <span class="message-icon">🎯</span>
+            <span class="message-text" id="messageText">Click START to begin the demonstration</span>
+        </div>
+        <div class="control-section">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+            <button class="control-btn btn-primary" id="startBtn">▶ START</button>
+            <button class="control-btn btn-primary" id="stopBtn" style="display:none;">⏸ PAUSE</button>
+            <button class="control-btn btn-secondary" id="resetBtn" disabled>↺ Reset</button>
+        </div>
+    </div>
+
+    <!-- WORD SIMULATION -->
+    <div class="word-container">
+        <!-- Word Title Bar -->
+        <div class="word-titlebar">
+            <div class="titlebar-left">
+                <div class="word-icon">W</div>
+                <div class="autosave-toggle">
+                    <div class="toggle-switch" id="autosaveToggle">
+                        <div class="toggle-knob"></div>
+                    </div>
+                    <span>AutoSave</span>
+                </div>
+                <span class="doc-title" id="docTitleBar">Document1 - Word</span>
+            </div>
+            <div class="titlebar-center">
+                <input type="text" class="search-box" placeholder="🔍 Search">
+            </div>
+            <div class="titlebar-right">
+                <div class="window-controls">
+                    <span class="win-btn">─</span>
+                    <span class="win-btn">□</span>
+                    <span class="win-btn">✕</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Word Ribbon -->
+        <div class="word-ribbon">
+            <div class="ribbon-tabs">
+                <span class="ribbon-tab">File</span>
+                <span class="ribbon-tab active">Home</span>
+                <span class="ribbon-tab">Insert</span>
+                <span class="ribbon-tab">Draw</span>
+                <span class="ribbon-tab">Design</span>
+                <span class="ribbon-tab">Layout</span>
+                <span class="ribbon-tab">References</span>
+                <span class="ribbon-tab">Mailings</span>
+                <span class="ribbon-tab">Review</span>
+                <span class="ribbon-tab">View</span>
+                <span class="ribbon-tab">Help</span>
+                <span class="ribbon-tab">Acrobat</span>
+            </div>
+            <div class="ribbon-content">
+                <div class="ribbon-group">
+                    <div class="ribbon-group-items">
+                        <button class="ribbon-btn">
+                            <span class="ribbon-btn-icon">📋</span>
+                            <span>Paste</span>
+                        </button>
+                    </div>
+                    <span class="ribbon-group-label">Clipboard</span>
+                </div>
+                <div class="ribbon-group">
+                    <div class="ribbon-group-items">
+                        <div class="font-selector">
+                            <select class="font-dropdown" style="width:120px;">
+                                <option>Aptos (Body)</option>
+                            </select>
+                            <select class="font-dropdown" style="width:50px;">
+                                <option>12</option>
+                            </select>
+                        </div>
+                        <div class="format-btns">
+                            <button class="format-btn" style="font-weight:bold;">B</button>
+                            <button class="format-btn" style="font-style:italic;">I</button>
+                            <button class="format-btn" style="text-decoration:underline;">U</button>
+                        </div>
+                    </div>
+                    <span class="ribbon-group-label">Font</span>
+                </div>
+                <div class="ribbon-group">
+                    <div class="ribbon-group-items">
+                        <div class="style-btns">
+                            <button class="style-btn active">Normal</button>
+                            <button class="style-btn">No Spacing</button>
+                            <button class="style-btn">Heading</button>
+                            <button class="style-btn">Title</button>
+                        </div>
+                    </div>
+                    <span class="ribbon-group-label">Styles</span>
+                </div>
+
+                <!-- Copilot Button with Authentic Pinwheel Icon -->
+                <button class="copilot-ribbon-btn" id="copilotBtn">
+                    <div class="copilot-pinwheel">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <!-- 4-color pinwheel: Blue, Green, Orange/Coral, Teal -->
+                            <path d="M12 2L12 12L19 5C19 5 15 2 12 2Z" fill="#4285F4"/>
+                            <path d="M12 12L12 2C9 2 5 5 5 5L12 12Z" fill="#34A853"/>
+                            <path d="M12 12L5 19C5 19 9 22 12 22L12 12Z" fill="#EA4335"/>
+                            <path d="M12 22C15 22 19 19 19 19L12 12L12 22Z" fill="#00BCD4"/>
+                        </svg>
+                    </div>
+                    <span class="copilot-ribbon-text">Copilot</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Document Area -->
+        <div class="word-main">
+            <div class="document-area">
+                <div class="document-page">
+                    <!-- Copilot Prompt Bar - ENLARGED -->
+                    <div class="copilot-prompt-bar" id="promptBar">
+                        <div class="prompt-header">
+                            <div class="copilot-pinwheel">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L12 12L19 5C19 5 15 2 12 2Z" fill="#4285F4"/>
+                                    <path d="M12 12L12 2C9 2 5 5 5 5L12 12Z" fill="#34A853"/>
+                                    <path d="M12 12L5 19C5 19 9 22 12 22L12 12Z" fill="#EA4335"/>
+                                    <path d="M12 22C15 22 19 19 19 19L12 12L12 22Z" fill="#00BCD4"/>
+                                </svg>
+                            </div>
+                            <span class="prompt-header-text">Draft with Copilot</span>
+                        </div>
+                        <div class="prompt-input-area">
+                            <span class="prompt-plus">+</span>
+                            <input type="text" class="prompt-input" id="promptInput" placeholder="Describe what you'd like to write...">
+                            <div class="prompt-actions">
+                                <button class="prompt-action-btn">🎤</button>
+                                <button class="prompt-action-btn">⋯</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generated Content - LETTER (not email) -->
+                    <div class="generated-content" id="generatedContent">
+                        <h1 class="doc-title-text">Wheat Delivery Acknowledgment Letter</h1>
+                        <p class="doc-subtitle">Formal Letter to Ajinomoto Confirming Wheat Delivery Receipt</p>
+                        
+                        <div class="doc-field">
+                            <span class="doc-field-label">Date:</span> January 10, 2026
+                        </div>
+                        
+                        <div class="doc-field">
+                            <span class="doc-field-label">To:</span> Ajinomoto Co., Inc.<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Supply Chain Department
+                        </div>
+                        
+                        <div class="doc-field">
+                            <span class="doc-field-label">Subject:</span> Acknowledgment of Wheat Shipment Delivery
+                        </div>
+                        
+                        <p class="doc-paragraph">Dear Valued Partner,</p>
+                        
+                        <p class="doc-paragraph">We are pleased to acknowledge receipt of the wheat shipment delivered to our facility on January 8, 2026. The shipment has been inspected and logged into our inventory management system.</p>
+                        
+                        <p class="doc-paragraph">Please find below the delivery details for your records:</p>
+                        <ul style="margin-left: 20px; margin-bottom: 14px; color: #444;">
+                            <li>Vessel/Container: [Vessel Name/Container ID]</li>
+                            <li>Quantity Received: [XX,XXX MT]</li>
+                            <li>Quality Grade: [Grade Classification]</li>
+                        </ul>
+                        
+                        <p class="doc-paragraph">We appreciate your continued partnership and commitment to quality. Should you require any additional documentation, please do not hesitate to contact us.</p>
+                        
+                        <div class="doc-signature">
+                            <p>Yours sincerely,</p>
+                            <br>
+                            <p class="doc-placeholder">[Your Name]</p>
+                            <p class="doc-placeholder">[Position Title]</p>
+                            <p><strong>Interflour Group</strong></p>
+                            <p class="doc-placeholder">[Contact Information]</p>
+                        </div>
+                    </div>
+
+                    <!-- Copilot Action Bar -->
+                    <div class="copilot-action-bar" id="actionBar">
+                        <div class="action-bar-top">
+                            <div class="draft-info">
+                                <div class="draft-nav">
+                                    <button class="draft-nav-btn">◀</button>
+                                    <span>1 of 1</span>
+                                    <button class="draft-nav-btn">▶</button>
+                                </div>
+                                <span class="ai-disclaimer">⚠️ AI-generated content may be incorrect</span>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="feedback-btn">👍</button>
+                                <button class="feedback-btn">👎</button>
+                                <button class="keep-btn">Keep it</button>
+                            </div>
+                        </div>
+                        <div class="action-bar-bottom">
+                            <button class="regenerate-btn">🔄 Regenerate</button>
+                            <button class="discard-btn">🗑️ Discard</button>
+                            <input type="text" class="refine-input" placeholder="Describe what you'd like to change...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copilot Side Panel -->
+            <div class="copilot-panel" id="copilotPanel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <div class="copilot-pinwheel" style="width:18px; height:18px;">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L12 12L19 5C19 5 15 2 12 2Z" fill="#4285F4"/>
+                                <path d="M12 12L12 2C9 2 5 5 5 5L12 12Z" fill="#34A853"/>
+                                <path d="M12 12L5 19C5 19 9 22 12 22L12 12Z" fill="#EA4335"/>
+                                <path d="M12 22C15 22 19 19 19 19L12 12L12 22Z" fill="#00BCD4"/>
+                            </svg>
+                        </div>
+                        <span>Copilot</span>
+                    </div>
+                    <button class="panel-close">×</button>
+                </div>
+                <div class="panel-content">
+                    <p class="panel-prompt-text">Let's organize your thoughts</p>
+                    <input type="text" class="panel-input" placeholder="Message Copilot">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Callout -->
+    <div class="callout" id="callout"></div>
+
+    <script>
+        // Elements
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const messageText = document.getElementById('messageText');
+        const stepNum = document.getElementById('stepNum');
+        const callout = document.getElementById('callout');
+        const copilotBtn = document.getElementById('copilotBtn');
+        const promptBar = document.getElementById('promptBar');
+        const promptInput = document.getElementById('promptInput');
+        const generatedContent = document.getElementById('generatedContent');
+        const actionBar = document.getElementById('actionBar');
+        const copilotPanel = document.getElementById('copilotPanel');
+        const autosaveToggle = document.getElementById('autosaveToggle');
+        const docTitleBar = document.getElementById('docTitleBar');
+
+        // Speech
+        const speechSynth = window.speechSynthesis;
+        let selectedVoice = null;
+        let isPlaying = false;
+        let currentStep = 0;
+
+        // Animation Steps - Updated for LETTER (not email)
+        const steps = [
+            {
+                step: 1,
+                message: "Welcome to Word + Copilot! Let's create a professional business letter using AI assistance.",
+                narration: "Welcome to Module 1.1. In this demonstration, you'll learn how to use Microsoft Copilot inside Word to create a professional business letter in seconds.",
+                action: () => {}
+            },
+            {
+                step: 2,
+                message: "First, locate the Copilot button in the ribbon. It's on the far right of the Home tab.",
+                narration: "First, find the Copilot button. Look at the ribbon at the top. On the far right side of the Home tab, you'll see the Copilot button with its colorful pinwheel icon.",
+                action: () => {
+                    copilotBtn.classList.add('highlight');
+                    showCallout(copilotBtn, "Click here to activate Copilot", "bottom");
+                }
+            },
+            {
+                step: 3,
+                message: "Click the Copilot button to open the drafting prompt bar.",
+                narration: "When you click the Copilot button, a prompt bar appears in your document. This is where you tell Copilot what you want to write.",
+                action: () => {
+                    copilotBtn.classList.remove('highlight');
+                    hideCallout();
+                    promptBar.classList.add('visible');
+                    copilotPanel.classList.add('visible');
+                }
+            },
+            {
+                step: 4,
+                message: "Now let's type our request. We want to write a formal acknowledgment letter for a wheat delivery.",
+                narration: "Now we'll type our request. We want to create a formal business letter acknowledging a wheat delivery to our Ajinomoto partner. Watch as I type the prompt.",
+                action: () => {
+                    showCallout(promptInput.parentElement, "Type your request here", "bottom");
+                }
+            },
+            {
+                step: 5,
+                message: "Typing: 'Write a formal letter to Ajinomoto acknowledging receipt of wheat delivery...'",
+                narration: "Write a formal letter to Ajinomoto acknowledging receipt of wheat delivery and confirming it has been logged into our system.",
+                action: () => {
+                    hideCallout();
+                    typeText(promptInput, "Write a formal letter to Ajinomoto acknowledging receipt of wheat delivery");
+                }
+            },
+            {
+                step: 6,
+                message: "Copilot is generating your letter... Watch the magic happen!",
+                narration: "Now Copilot is processing your request. It understands the context and will generate a professional business letter tailored to your needs. Watch as the content appears.",
+                action: () => {
+                    promptBar.classList.remove('visible');
+                    setTimeout(() => {
+                        generatedContent.classList.add('visible');
+                    }, 500);
+                }
+            },
+            {
+                step: 7,
+                message: "The letter is ready! Review the AI-generated content and use the action bar to keep, refine, or regenerate.",
+                narration: "Your letter is ready! Copilot has created a professional acknowledgment letter. Notice the action bar at the bottom. You can click Keep It to accept, or Regenerate to try again. The disclaimer reminds you to review AI-generated content.",
+                action: () => {
+                    actionBar.classList.add('visible');
+                    showCallout(actionBar, "Review options: Keep, Regenerate, or Refine", "bottom");
+                }
+            },
+            {
+                step: 8,
+                message: "🎉 Congratulations! You've used Copilot to create a professional business letter in seconds!",
+                narration: "Congratulations! You've successfully used Copilot to create a professional business letter in just seconds. Remember, you can always edit the content, change the tone, or ask Copilot to make adjustments. This is the power of AI-assisted writing in Microsoft Word.",
+                action: () => {
+                    hideCallout();
+                    autosaveToggle.classList.add('on');
+                    docTitleBar.textContent = "Wheat Delivery Acknowledgment - Word";
+                    messageText.innerHTML = '🎉 <span style="color:#10B981; font-weight:600;">Congratulations!</span> You\'ve used Copilot to create a professional letter in seconds!';
+                }
+            }
+        ];
+
+        // Voice Functions
+        function findFemaleVoice() {
+            const voices = speechSynth.getVoices();
+            const preferredVoices = ['Microsoft Zira', 'Google UK English Female', 'Samantha', 'Karen', 'Moira'];
+            for (let pref of preferredVoices) {
+                const found = voices.find(v => v.name.includes(pref));
+                if (found) return found;
+            }
+            return voices.find(v => v.lang.startsWith('en')) || voices[0];
+        }
+
+        function speak(text) {
+            return new Promise((resolve) => {
+                speechSynth.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.voice = selectedVoice;
+                utterance.rate = 0.95;
+                utterance.pitch = 1.0;
+                utterance.onend = () => resolve();
+                utterance.onerror = () => resolve();
+                speechSynth.speak(utterance);
+            });
+        }
+
+        // UI Functions
+        function showCallout(element, text, position) {
+            const rect = element.getBoundingClientRect();
+            callout.textContent = text;
+            callout.className = 'callout visible arrow-bottom';
+            callout.style.left = (rect.left + rect.width/2 - 100) + 'px';
+            callout.style.top = (rect.bottom + 20) + 'px';
+        }
+
+        function hideCallout() {
+            callout.classList.remove('visible');
+        }
+
+        function typeText(element, text) {
+            element.value = '';
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i < text.length && isPlaying) {
+                    element.value += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 50);
+        }
+
+        function updateProgress(step) {
+            const progress = Math.round((step / steps.length) * 100);
+            progressFill.style.width = progress + '%';
+            progressText.textContent = progress + '%';
+            stepNum.textContent = step;
+        }
+
+        // Animation Control
+        async function playAnimation() {
+            isPlaying = true;
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'flex';
+            resetBtn.disabled = true;
+
+            for (let i = currentStep; i < steps.length && isPlaying; i++) {
+                currentStep = i;
+                const step = steps[i];
+                updateProgress(step.step);
+                messageText.textContent = step.message;
+                step.action();
+                await speak(step.narration);
+                if (isPlaying && i < steps.length - 1) {
+                    await new Promise(r => setTimeout(r, 800));
+                }
+            }
+
+            if (currentStep >= steps.length - 1) complete();
+        }
+
+        function stopAnimation() {
+            isPlaying = false;
+            speechSynth.cancel();
+            stopBtn.style.display = 'none';
+            startBtn.style.display = 'flex';
+            startBtn.innerHTML = '▶ CONTINUE';
+            resetBtn.disabled = false;
+        }
+
+        function reset() {
+            isPlaying = false;
+            speechSynth.cancel();
+            currentStep = 0;
+            updateProgress(0);
+            messageText.textContent = 'Click START to begin the demonstration';
+            hideCallout();
+            copilotBtn.classList.remove('highlight');
+            promptBar.classList.remove('visible');
+            generatedContent.classList.remove('visible');
+            actionBar.classList.remove('visible');
+            copilotPanel.classList.remove('visible');
+            autosaveToggle.classList.remove('on');
+            docTitleBar.textContent = 'Document1 - Word';
+            promptInput.value = '';
+            startBtn.style.display = 'flex';
+            startBtn.innerHTML = '▶ START';
+            stopBtn.style.display = 'none';
+            resetBtn.disabled = true;
+        }
+
+        function complete() {
+            isPlaying = false;
+            startBtn.style.display = 'flex';
+            startBtn.innerHTML = '▶ PLAY AGAIN';
+            stopBtn.style.display = 'none';
+            resetBtn.disabled = false;
+        }
+
+        // Event Listeners
+        startBtn.addEventListener('click', playAnimation);
+        stopBtn.addEventListener('click', stopAnimation);
+        resetBtn.addEventListener('click', reset);
+
+        // Initialize
+        function initVoices() {
+            selectedVoice = findFemaleVoice();
+        }
+        if (speechSynth.onvoiceschanged !== undefined) {
+            speechSynth.onvoiceschanged = initVoices;
+        }
+        setTimeout(initVoices, 100);
+    </script>
+
+</body>
+</html>

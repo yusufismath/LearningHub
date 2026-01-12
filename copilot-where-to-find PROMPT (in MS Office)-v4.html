@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where to Find Copilot Prompt | IFG Learning Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Segoe+UI:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ifg-gold: #D4A84B;
+            --ifg-gold-light: #E8C36A;
+            --ifg-blue: #1B6B7C;
+            --bg-white: #FFFFFF;
+            --bg-cream: #FDF8F0;
+            --text-dark: #1F2937;
+            --text-muted: #6B7280;
+            --card-border: #E5E7EB;
+            --copilot-gradient: linear-gradient(135deg, #E44EBE 0%, #A855F7 25%, #6366F1 50%, #3B82F6 75%, #06B6D4 100%);
+            --excel-green: #217346;
+            --ppt-orange: #D35230;
+            --word-blue: #2B579A;
+            --teams-purple: #5B5FC7;
+            --outlook-blue: #0078D4;
+        }
+
+        html, body { height: 100%; overflow: hidden; }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-white);
+            padding: 0.4rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--ifg-gold);
+            flex-shrink: 0;
+        }
+
+        .logo-section { display: flex; align-items: center; gap: 0.75rem; }
+        .ifg-logo-img { height: 38px; width: auto; }
+        .ifg-logo-text { font-size: 0.95rem; color: var(--ifg-blue); font-weight: 600; font-family: 'Poppins', sans-serif; }
+
+        .header-right { display: flex; align-items: center; gap: 1rem; }
+        .module-tag { font-size: 0.65rem; background: var(--ifg-gold); color: white; padding: 0.25rem 0.7rem; border-radius: 15px; font-weight: 500; }
+
+        .audio-indicator { display: flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; color: var(--text-muted); }
+        .audio-indicator.speaking { color: var(--ifg-gold); }
+        .audio-bars { display: flex; gap: 2px; align-items: flex-end; height: 12px; }
+        .audio-bar { width: 3px; background: var(--text-muted); border-radius: 1px; }
+        .audio-indicator.speaking .audio-bar { background: var(--ifg-gold); animation: audioWave 0.5s ease-in-out infinite; }
+        .audio-bar:nth-child(1) { height: 4px; animation-delay: 0s; }
+        .audio-bar:nth-child(2) { height: 8px; animation-delay: 0.1s; }
+        .audio-bar:nth-child(3) { height: 6px; animation-delay: 0.2s; }
+        .audio-bar:nth-child(4) { height: 10px; animation-delay: 0.15s; }
+
+        @keyframes audioWave { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.5); } }
+
+        /* Container */
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 0.4rem 1rem;
+            overflow: hidden;
+            min-height: 0;
+            background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-cream) 100%);
+        }
+
+        .top-section { display: flex; gap: 1rem; align-items: center; margin-bottom: 0.3rem; flex-shrink: 0; }
+        .scene-title { font-size: 1rem; font-weight: 700; color: var(--ifg-gold); font-family: 'Poppins', sans-serif; }
+
+        .narration-box {
+            flex: 1;
+            background: white;
+            border-radius: 6px;
+            padding: 0.35rem 0.8rem;
+            border-left: 3px solid var(--ifg-gold);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+        .narration-text { font-size: 0.7rem; color: var(--text-dark); }
+        .narration-text .highlight { color: var(--ifg-blue); font-weight: 600; }
+
+        .progress-section { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; flex-shrink: 0; }
+        .progress-bar { flex: 1; height: 3px; background: #E5E7EB; border-radius: 2px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--ifg-gold) 0%, var(--ifg-gold-light) 100%); width: 0%; transition: width 0.3s ease; }
+        .progress-label { font-size: 0.6rem; color: var(--text-muted); font-weight: 500; }
+
+        .controls { display: flex; gap: 0.4rem; }
+        .control-btn {
+            background: white;
+            border: 1px solid var(--card-border);
+            color: var(--text-dark);
+            padding: 0.25rem 0.7rem;
+            border-radius: 15px;
+            font-size: 0.6rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .control-btn:hover { background: var(--ifg-gold); border-color: var(--ifg-gold); color: white; }
+        .control-btn.primary { background: var(--ifg-gold); border-color: var(--ifg-gold); color: white; }
+        .control-btn.stop { background: #DC2626; border-color: #DC2626; color: white; }
+        .control-btn.stop:hover { background: #B91C1C; border-color: #B91C1C; }
+        .control-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .control-btn.hidden { display: none; }
+
+        /* Main Display */
+        .main-display { flex: 1; display: flex; gap: 0.5rem; min-height: 0; overflow: hidden; }
+
+        /* App Panel */
+        .app-panel {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+        .app-panel.active { display: flex; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+        .app-header {
+            padding: 0.5rem 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #F8F9FA;
+            border-bottom: 1px solid #EEE;
+        }
+        .app-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9rem; }
+        .app-name { font-weight: 600; font-size: 0.85rem; color: #333; }
+
+        .app-content { flex: 1; position: relative; display: flex; overflow: hidden; }
+
+        .screenshot-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: #F0F0F0;
+        }
+
+        /* Callout bubbles */
+        .callout {
+            position: absolute;
+            background: var(--ifg-gold);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.55rem;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 20;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+        .callout.visible { opacity: 1; transform: scale(1); animation: bounce 0.5s ease; }
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        .callout::after { content: ''; position: absolute; border: 6px solid transparent; }
+        .callout.arrow-down::after { border-top-color: var(--ifg-gold); bottom: -12px; left: 50%; transform: translateX(-50%); }
+        .callout.arrow-left::after { border-right-color: var(--ifg-gold); left: -12px; top: 50%; transform: translateY(-50%); }
+        .callout.arrow-right::after { border-left-color: var(--ifg-gold); right: -12px; top: 50%; transform: translateY(-50%); }
+        .callout.arrow-up::after { border-bottom-color: var(--ifg-gold); top: -12px; left: 50%; transform: translateX(-50%); }
+
+        /* Prompt & Result Panel */
+        .prompt-result-panel {
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            padding: 0.4rem;
+            background: #FAFAFA;
+            border-left: 1px solid #EEE;
+            overflow-y: auto;
+        }
+
+        .panel-section {
+            background: white;
+            border-radius: 8px;
+            padding: 0.5rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.4s ease;
+        }
+        .panel-section.visible { opacity: 1; transform: translateX(0); }
+
+        .panel-section-header { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem; padding-bottom: 0.3rem; border-bottom: 1px solid #EEE; }
+        .panel-icon { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; }
+        .panel-icon.prompt { background: #E0E7FF; color: #4F46E5; }
+        .panel-icon.result { background: #D1FAE5; color: #059669; }
+        .panel-title { font-weight: 600; font-size: 0.65rem; color: #333; }
+        .panel-label { font-size: 0.5rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.3rem; }
+
+        .prompt-text {
+            font-size: 0.62rem;
+            color: #333;
+            line-height: 1.5;
+            background: #F0F4FF;
+            padding: 0.5rem;
+            border-radius: 6px;
+            border-left: 3px solid #6366F1;
+        }
+
+        .result-text {
+            font-size: 0.58rem;
+            color: #333;
+            line-height: 1.5;
+            background: #ECFDF5;
+            padding: 0.5rem;
+            border-radius: 6px;
+            border-left: 3px solid #10B981;
+        }
+        .result-text h4 { font-size: 0.62rem; color: #059669; margin-bottom: 0.3rem; }
+        .result-text ul { margin: 0.3rem 0; padding-left: 1rem; }
+        .result-text li { margin-bottom: 0.2rem; }
+        .result-text table { width: 100%; border-collapse: collapse; margin-top: 0.3rem; font-size: 0.52rem; }
+        .result-text th, .result-text td { border: 1px solid #A7F3D0; padding: 0.2rem 0.3rem; text-align: left; }
+        .result-text th { background: #D1FAE5; font-weight: 600; }
+
+        /* ========================================== */
+        /* APP MOCKUPS - More Realistic              */
+        /* ========================================== */
+
+        /* Common App Styles */
+        .app-mockup {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .app-titlebar {
+            height: 32px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+            font-size: 0.7rem;
+            color: white;
+        }
+
+        .window-controls { display: flex; gap: 8px; }
+        .window-btn { width: 12px; height: 12px; border-radius: 50%; }
+        .window-btn.close { background: #FF5F57; }
+        .window-btn.min { background: #FFBD2E; }
+        .window-btn.max { background: #28CA41; }
+
+        .ribbon-tabs {
+            display: flex;
+            padding: 0 8px;
+            gap: 2px;
+        }
+        .ribbon-tab {
+            padding: 5px 12px;
+            font-size: 0.65rem;
+            color: white;
+            opacity: 0.8;
+            border-radius: 4px 4px 0 0;
+        }
+        .ribbon-tab.active {
+            background: #F3F3F3;
+            opacity: 1;
+        }
+
+        .ribbon-toolbar {
+            background: #F3F3F3;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid #DDD;
+            flex-wrap: wrap;
+        }
+
+        .tool-group {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            padding-right: 8px;
+            border-right: 1px solid #DDD;
+        }
+
+        .tool-btn {
+            padding: 4px 8px;
+            background: white;
+            border: 1px solid #C0C0C0;
+            border-radius: 3px;
+            font-size: 0.6rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .copilot-btn {
+            background: var(--copilot-gradient);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.62rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .copilot-btn img { width: 14px; height: 14px; }
+
+        /* M365 Copilot */
+        .m365-mockup { background: #FAFAFA; }
+        .m365-mockup .app-titlebar { background: #F5F5F5; color: #333; border-bottom: 1px solid #E0E0E0; }
+
+        .m365-layout { flex: 1; display: flex; }
+
+        .m365-sidebar {
+            width: 200px;
+            background: #F5F5F5;
+            border-right: 1px solid #E0E0E0;
+            padding: 8px;
+        }
+        .m365-sidebar-item {
+            padding: 8px 12px;
+            font-size: 0.7rem;
+            border-radius: 6px;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #333;
+        }
+        .m365-sidebar-item.active { background: #E8E8E8; font-weight: 500; }
+        .m365-sidebar-item .icon { font-size: 1rem; }
+
+        .m365-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: white;
+        }
+
+        .m365-greeting { font-size: 1.4rem; font-weight: 500; color: #333; margin-bottom: 8px; }
+        .m365-subtext { font-size: 0.75rem; color: #666; margin-bottom: 24px; display: flex; align-items: center; gap: 6px; }
+
+        .m365-input-box {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border: 1px solid #D0D0D0;
+            border-radius: 24px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .m365-input-placeholder { flex: 1; font-size: 0.85rem; color: #888; }
+        .m365-input-icons { display: flex; gap: 8px; }
+        .m365-input-icon { width: 28px; height: 28px; border-radius: 50%; background: #F0F0F0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #666; }
+
+        .m365-suggestions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
+        .m365-suggestion {
+            background: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            padding: 12px 16px;
+            width: 180px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .m365-suggestion-icon { font-size: 1.2rem; margin-bottom: 6px; }
+        .m365-suggestion-title { font-size: 0.7rem; font-weight: 500; color: #333; margin-bottom: 2px; }
+        .m365-suggestion-desc { font-size: 0.6rem; color: #888; }
+
+        /* Excel Mockup - More Realistic */
+        .excel-mockup .app-titlebar { background: var(--excel-green); }
+        .excel-mockup .ribbon-tab.active { color: var(--excel-green); }
+
+        .excel-formula-bar {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-bottom: 1px solid #D0D0D0;
+            padding: 3px 8px;
+            gap: 6px;
+        }
+        .excel-name-box { background: #F5F5F5; border: 1px solid #D0D0D0; padding: 3px 8px; font-size: 0.6rem; min-width: 60px; }
+        .excel-fx { color: #666; font-size: 0.7rem; padding: 0 6px; }
+        .excel-formula-input { flex: 1; border: 1px solid #D0D0D0; padding: 3px 8px; font-size: 0.6rem; }
+
+        .excel-main { flex: 1; display: flex; }
+
+        .excel-sheet {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        .excel-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 35px repeat(10, minmax(70px, 1fr));
+            font-size: 0.55rem;
+            overflow: auto;
+        }
+        .excel-cell {
+            border: 1px solid #D0D0D0;
+            padding: 4px 6px;
+            background: white;
+            min-height: 22px;
+            display: flex;
+            align-items: center;
+        }
+        .excel-cell.header { background: #F0F0F0; justify-content: center; font-weight: 500; color: #333; }
+        .excel-cell.row-num { background: #F0F0F0; justify-content: center; color: #666; }
+        .excel-cell.selected { background: #E8F0FE; border: 2px solid #4285F4; }
+
+        .excel-copilot-panel {
+            width: 0;
+            background: white;
+            border-left: 1px solid #E0E0E0;
+            overflow: hidden;
+            transition: width 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .excel-copilot-panel.visible { width: 260px; }
+
+        .copilot-panel-header {
+            padding: 12px;
+            border-bottom: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .copilot-panel-header img { width: 24px; height: 24px; }
+        .copilot-panel-header span { font-weight: 600; font-size: 0.85rem; }
+
+        .copilot-panel-greeting { padding: 12px; font-size: 0.8rem; font-weight: 500; color: #333; }
+
+        .copilot-panel-input {
+            margin: 0 12px;
+            background: #F5F5F5;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.7rem;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .copilot-panel-suggestions { padding: 12px; }
+        .copilot-suggestion-item {
+            background: #F8F9FA;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            font-size: 0.65rem;
+            color: #333;
+            cursor: pointer;
+        }
+        .copilot-suggestion-item:hover { background: #E8F0FE; }
+
+        /* PowerPoint Mockup */
+        .ppt-mockup .app-titlebar { background: var(--ppt-orange); }
+        .ppt-mockup .ribbon-tab.active { color: var(--ppt-orange); }
+
+        .ppt-main { flex: 1; display: flex; background: #2B2B2B; padding: 8px; gap: 8px; }
+
+        .ppt-slides-panel {
+            width: 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 4px;
+            background: #3D3D3D;
+            border-radius: 4px;
+        }
+        .ppt-thumb {
+            background: white;
+            border-radius: 3px;
+            aspect-ratio: 16/9;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.5rem;
+            color: #666;
+            padding: 4px;
+        }
+        .ppt-thumb.active { border-color: var(--ppt-orange); }
+        .ppt-thumb-num { font-size: 0.45rem; color: #999; margin-bottom: 2px; }
+        .ppt-thumb-title { font-size: 0.4rem; font-weight: 500; }
+
+        .ppt-slide-area { flex: 1; display: flex; align-items: center; justify-content: center; }
+        .ppt-current-slide {
+            background: white;
+            width: 90%;
+            aspect-ratio: 16/9;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        }
+        .ppt-slide-title { font-size: 1.1rem; font-weight: 600; color: #333; margin-bottom: 8px; }
+        .ppt-slide-subtitle { font-size: 0.7rem; color: #666; }
+
+        .ppt-copilot-panel {
+            width: 0;
+            background: white;
+            overflow: hidden;
+            transition: width 0.4s ease;
+            border-radius: 0 4px 4px 0;
+        }
+        .ppt-copilot-panel.visible { width: 240px; }
+
+        /* Word Mockup */
+        .word-mockup .app-titlebar { background: var(--word-blue); }
+        .word-mockup .ribbon-tab.active { color: var(--word-blue); }
+
+        .word-main { flex: 1; display: flex; background: #E0E0E0; justify-content: center; padding: 12px; }
+
+        .word-document {
+            background: white;
+            width: 65%;
+            max-width: 600px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 40px 50px;
+        }
+        .word-doc-title { font-size: 1.1rem; font-weight: 600; color: #333; margin-bottom: 16px; }
+        .word-doc-heading { font-size: 0.8rem; font-weight: 600; color: #333; margin: 12px 0 6px; }
+        .word-doc-line { height: 8px; background: #E8E8E8; border-radius: 4px; margin-bottom: 8px; }
+        .word-doc-line.w90 { width: 90%; }
+        .word-doc-line.w80 { width: 80%; }
+        .word-doc-line.w70 { width: 70%; }
+        .word-doc-line.w60 { width: 60%; }
+
+        .word-copilot-panel {
+            width: 0;
+            background: white;
+            border-left: 1px solid #D0D0D0;
+            overflow: hidden;
+            transition: width 0.4s ease;
+        }
+        .word-copilot-panel.visible { width: 240px; }
+
+        /* Teams Mockup - Meeting Recap View */
+        .teams-mockup .app-titlebar { background: #201F1E; }
+
+        .teams-header {
+            background: white;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        .teams-meeting-icon { font-size: 1.2rem; }
+        .teams-meeting-title { font-size: 0.85rem; font-weight: 600; color: #333; flex: 1; }
+
+        .teams-tabs {
+            display: flex;
+            gap: 4px;
+        }
+        .teams-tab {
+            padding: 6px 14px;
+            font-size: 0.7rem;
+            color: #666;
+            border-radius: 4px;
+        }
+        .teams-tab.active { background: #F0F0F0; color: #333; font-weight: 500; }
+
+        .teams-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .teams-join-btn {
+            background: var(--teams-purple);
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .teams-header-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #666;
+            border-radius: 4px;
+        }
+        .teams-header-icon:hover { background: #F0F0F0; }
+        .teams-copilot-icon {
+            background: var(--copilot-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .teams-main { flex: 1; background: #F5F5F5; padding: 16px; overflow-y: auto; }
+
+        .teams-meeting-card {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .teams-card-date { font-size: 0.6rem; color: #666; margin-bottom: 4px; }
+        .teams-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+        .teams-card-title { font-size: 0.8rem; font-weight: 600; color: #333; }
+        .teams-card-time { font-size: 0.65rem; color: #666; }
+
+        .teams-card-info { display: flex; gap: 16px; margin-bottom: 10px; }
+        .teams-card-stat { font-size: 0.6rem; color: #666; display: flex; align-items: center; gap: 4px; }
+
+        .teams-card-actions { display: flex; gap: 8px; }
+        .teams-transcript-btn {
+            background: #F0F0F0;
+            border: 1px solid #D0D0D0;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .teams-recap-btn {
+            background: var(--teams-purple);
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 500;
+        }
+
+        /* Outlook Mockup - Updated */
+        .outlook-mockup .app-titlebar { background: var(--outlook-blue); }
+        .outlook-mockup .ribbon-tab.active { color: var(--outlook-blue); }
+
+        .outlook-main { flex: 1; display: flex; }
+
+        .outlook-folders {
+            width: 180px;
+            background: #F5F5F5;
+            border-right: 1px solid #E0E0E0;
+            padding: 8px;
+        }
+        .outlook-folder {
+            padding: 8px 12px;
+            font-size: 0.65rem;
+            border-radius: 4px;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .outlook-folder.active { background: #E0E0E0; font-weight: 500; }
+        .outlook-folder-icon { font-size: 0.9rem; }
+        .outlook-folder-count { margin-left: auto; background: var(--outlook-blue); color: white; font-size: 0.5rem; padding: 2px 6px; border-radius: 10px; }
+
+        .outlook-list {
+            width: 260px;
+            border-right: 1px solid #E0E0E0;
+            overflow-y: auto;
+        }
+        .outlook-email-item {
+            padding: 12px;
+            border-bottom: 1px solid #F0F0F0;
+            cursor: pointer;
+        }
+        .outlook-email-item.selected {
+            background: #E8F4FD;
+            border-left: 3px solid var(--outlook-blue);
+        }
+        .outlook-email-sender { font-size: 0.7rem; font-weight: 600; color: #333; margin-bottom: 2px; }
+        .outlook-email-subject { font-size: 0.65rem; color: #333; margin-bottom: 2px; }
+        .outlook-email-preview { font-size: 0.6rem; color: #888; }
+
+        .outlook-reading {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .outlook-reading-header {
+            padding: 16px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        .outlook-reading-subject { font-size: 1rem; font-weight: 600; color: #333; margin-bottom: 12px; }
+        .outlook-reading-meta { display: flex; align-items: center; gap: 12px; }
+        .outlook-sender-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--outlook-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .outlook-sender-details { flex: 1; }
+        .outlook-sender-name { font-size: 0.75rem; font-weight: 600; }
+        .outlook-sender-email { font-size: 0.6rem; color: #888; }
+
+        .outlook-reading-actions { display: flex; gap: 8px; }
+        .outlook-action-btn {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border: none;
+            cursor: pointer;
+        }
+        .outlook-summarize-btn {
+            background: #E8F4FD;
+            color: var(--outlook-blue);
+            border: 1px solid var(--outlook-blue);
+        }
+        .outlook-summarize-btn img { width: 14px; height: 14px; }
+
+        .outlook-reading-body {
+            flex: 1;
+            padding: 16px;
+            font-size: 0.75rem;
+            line-height: 1.6;
+            color: #333;
+        }
+        .outlook-reading-body p { margin-bottom: 12px; }
+
+        .outlook-copilot-panel {
+            width: 0;
+            background: #FAFAFA;
+            border-left: 1px solid #E0E0E0;
+            overflow: hidden;
+            transition: width 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .outlook-copilot-panel.visible { width: 280px; }
+
+        .outlook-copilot-summary {
+            padding: 12px;
+            background: white;
+            margin: 8px;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+        .outlook-summary-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .outlook-summary-content { font-size: 0.65rem; color: #555; line-height: 1.5; }
+
+        .outlook-copilot-prompt {
+            margin: 8px;
+            background: white;
+            border: 1px solid #D0D0D0;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 0.65rem;
+            color: #888;
+        }
+
+        /* Takeaway */
+        .takeaway-bar {
+            background: linear-gradient(135deg, var(--ifg-blue) 0%, var(--ifg-gold) 100%);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.3rem;
+            flex-shrink: 0;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+        .takeaway-bar.visible { opacity: 1; transform: translateY(0); }
+        .takeaway-label { font-weight: 600; font-size: 0.65rem; }
+        .takeaway-text { font-size: 0.65rem; }
+        .takeaway-text .hl { background: rgba(255,255,255,0.2); padding: 0.1rem 0.3rem; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-section">
+            <img src="data:image/png;base64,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" alt="Interflour" class="ifg-logo-img">
+            <span class="ifg-logo-text">IFG Learning Hub</span>
+        </div>
+        <div class="header-right">
+            <div class="audio-indicator" id="audioIndicator">
+                <div class="audio-bars">
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                </div>
+                <span id="audioStatus">Audio Ready</span>
+            </div>
+            <div class="module-tag">Finding Copilot</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="top-section">
+            <h1 class="scene-title">Where to Find Copilot Prompt</h1>
+            <div class="narration-box">
+                <p class="narration-text" id="narrationText">Click <span class="highlight">Play</span> to learn where to find the Copilot prompt in each Microsoft 365 app.</p>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <span class="progress-label" id="stepLabel">Step 0 of 8</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="controls">
+                <button class="control-btn" id="resetBtn">↺ Reset</button>
+                <button class="control-btn stop hidden" id="stopBtn">⏹ Stop</button>
+                <button class="control-btn primary" id="playBtn">▶ Play</button>
+            </div>
+        </div>
+
+        <div class="main-display">
+            <!-- App 1: M365 Copilot -->
+            <div class="app-panel" id="app1">
+                <div class="app-header">
+                    <img src="data:image/png;base64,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" class="app-icon" style="background:transparent;" alt="M365">
+                    <span class="app-name">M365 Copilot</span>
+                </div>
+                <div class="app-content">
+                    <div class="screenshot-container">
+                        <div class="app-mockup m365-mockup">
+                            <div class="app-titlebar">
+                                <div class="window-controls">
+                                    <div class="window-btn close"></div>
+                                    <div class="window-btn min"></div>
+                                    <div class="window-btn max"></div>
+                                </div>
+                                <img src="data:image/png;base64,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" style="width:18px;height:18px;">
+                                <span>M365 Copilot</span>
+                            </div>
+                            <div class="m365-layout">
+                                <div class="m365-sidebar">
+                                    <div class="m365-sidebar-item active"><span class="icon">💬</span> Chat</div>
+                                    <div class="m365-sidebar-item"><span class="icon">🔍</span> Search</div>
+                                    <div class="m365-sidebar-item"><span class="icon">🤖</span> Agents</div>
+                                    <div class="m365-sidebar-item"><span class="icon">📓</span> Notebooks</div>
+                                    <div class="m365-sidebar-item"><span class="icon">✨</span> Create</div>
+                                </div>
+                                <div class="m365-main">
+                                    <div class="m365-greeting">Hi, how can I help?</div>
+                                    <div class="m365-subtext">ℹ️ You are using Copilot with GPT-5</div>
+                                    <div class="m365-input-box" id="m365InputBox">
+                                        <span style="font-size:1rem;color:#666;">+</span>
+                                        <span class="m365-input-placeholder">Message Copilot</span>
+                                        <div class="m365-input-icons">
+                                            <div class="m365-input-icon">🎤</div>
+                                            <div class="m365-input-icon">📊</div>
+                                        </div>
+                                    </div>
+                                    <div class="m365-suggestions">
+                                        <div class="m365-suggestion">
+                                            <div class="m365-suggestion-icon">📋</div>
+                                            <div class="m365-suggestion-title">List key points from...</div>
+                                            <div class="m365-suggestion-desc">Understand the main points</div>
+                                        </div>
+                                        <div class="m365-suggestion">
+                                            <div class="m365-suggestion-icon">✏️</div>
+                                            <div class="m365-suggestion-title">How's this grammar?</div>
+                                            <div class="m365-suggestion-desc">Copy-edit this</div>
+                                        </div>
+                                        <div class="m365-suggestion">
+                                            <div class="m365-suggestion-icon">📧</div>
+                                            <div class="m365-suggestion-title">Draft an email to...</div>
+                                            <div class="m365-suggestion-desc">Ask for input</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="callout arrow-up" id="callout1" style="bottom: 35%; left: 50%; transform: translateX(-50%);">
+                            📍 Type your prompt here
+                        </div>
+                    </div>
+                    <div class="prompt-result-panel">
+                        <div class="panel-section" id="prompt1">
+                            <div class="panel-section-header">
+                                <div class="panel-icon prompt">✎</div>
+                                <span class="panel-title">Your Prompt</span>
+                            </div>
+                            <div class="panel-label">Type this in the message box:</div>
+                            <div class="prompt-text">"Summarize the key points from yesterday's BP&C meeting notes and list the action items with owners."</div>
+                        </div>
+                        <div class="panel-section" id="result1">
+                            <div class="panel-section-header">
+                                <div class="panel-icon result">✓</div>
+                                <span class="panel-title">Copilot's Response</span>
+                            </div>
+                            <div class="result-text">
+                                <h4>📋 Meeting Summary</h4>
+                                <p><strong>Key Points:</strong></p>
+                                <ul>
+                                    <li>Q4 budget approved with 8% increase</li>
+                                    <li>New vendor contract signed for Vietnam</li>
+                                    <li>Timeline adjusted to Jan 15</li>
+                                </ul>
+                                <p><strong>Action Items:</strong></p>
+                                <table>
+                                    <tr><th>Task</th><th>Owner</th><th>Due</th></tr>
+                                    <tr><td>Update forecast</td><td>Ahmad</td><td>Dec 5</td></tr>
+                                    <tr><td>Send contracts</td><td>Lisa</td><td>Dec 8</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App 2: Excel -->
+            <div class="app-panel" id="app2">
+                <div class="app-header">
+                    <div class="app-icon" style="background: var(--excel-green);">X</div>
+                    <span class="app-name">Microsoft Excel</span>
+                </div>
+                <div class="app-content">
+                    <div class="screenshot-container">
+                        <div class="app-mockup excel-mockup">
+                            <div class="app-titlebar">
+                                <div class="window-controls">
+                                    <div class="window-btn close"></div>
+                                    <div class="window-btn min"></div>
+                                    <div class="window-btn max"></div>
+                                </div>
+                                <span>📊 Sales_Report.xlsx - Excel</span>
+                            </div>
+                            <div class="ribbon-tabs" style="background: var(--excel-green);">
+                                <div class="ribbon-tab active">Home</div>
+                                <div class="ribbon-tab">Insert</div>
+                                <div class="ribbon-tab">Page Layout</div>
+                                <div class="ribbon-tab">Formulas</div>
+                                <div class="ribbon-tab">Data</div>
+                                <div class="ribbon-tab">Review</div>
+                            </div>
+                            <div class="ribbon-toolbar">
+                                <div class="tool-group">
+                                    <div class="tool-btn">B</div>
+                                    <div class="tool-btn">I</div>
+                                    <div class="tool-btn">U</div>
+                                </div>
+                                <div class="tool-group">
+                                    <div class="tool-btn">Calibri ▼</div>
+                                    <div class="tool-btn">11 ▼</div>
+                                </div>
+                                <div class="tool-group">
+                                    <div class="tool-btn">Format ▼</div>
+                                </div>
+                                <div class="copilot-btn" id="excelCopilotBtn">
+                                    <img src="data:image/png;base64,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">
+                                    Copilot
+                                </div>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <div class="excel-name-box">A1</div>
+                                <div class="excel-fx">fx</div>
+                                <div class="excel-formula-input">Product Name</div>
+                            </div>
+                            <div class="excel-main">
+                                <div class="excel-sheet">
+                                    <div class="excel-grid">
+                                        <div class="excel-cell header"></div>
+                                        <div class="excel-cell header">A</div>
+                                        <div class="excel-cell header">B</div>
+                                        <div class="excel-cell header">C</div>
+                                        <div class="excel-cell header">D</div>
+                                        <div class="excel-cell header">E</div>
+                                        <div class="excel-cell header">F</div>
+                                        <div class="excel-cell header">G</div>
+                                        <div class="excel-cell header">H</div>
+                                        <div class="excel-cell header">I</div>
+                                        <div class="excel-cell header">J</div>
+
+                                        <div class="excel-cell row-num">1</div>
+                                        <div class="excel-cell selected" style="font-weight:600;">Product</div>
+                                        <div class="excel-cell" style="font-weight:600;">Region</div>
+                                        <div class="excel-cell" style="font-weight:600;">Q1</div>
+                                        <div class="excel-cell" style="font-weight:600;">Q2</div>
+                                        <div class="excel-cell" style="font-weight:600;">Q3</div>
+                                        <div class="excel-cell" style="font-weight:600;">Q4</div>
+                                        <div class="excel-cell" style="font-weight:600;">Total</div>
+                                        <div class="excel-cell" style="font-weight:600;">YoY %</div>
+                                        <div class="excel-cell" style="font-weight:600;"></div>
+                                        <div class="excel-cell" style="font-weight:600;"></div>
+
+                                        <div class="excel-cell row-num">2</div>
+                                        <div class="excel-cell">Flour Premium</div>
+                                        <div class="excel-cell">Vietnam</div>
+                                        <div class="excel-cell">$45,000</div>
+                                        <div class="excel-cell">$52,000</div>
+                                        <div class="excel-cell">$48,000</div>
+                                        <div class="excel-cell">$61,000</div>
+                                        <div class="excel-cell">$206,000</div>
+                                        <div class="excel-cell" style="color:green;">+12%</div>
+                                        <div class="excel-cell"></div>
+                                        <div class="excel-cell"></div>
+
+                                        <div class="excel-cell row-num">3</div>
+                                        <div class="excel-cell">Wheat Standard</div>
+                                        <div class="excel-cell">Malaysia</div>
+                                        <div class="excel-cell">$38,000</div>
+                                        <div class="excel-cell">$41,000</div>
+                                        <div class="excel-cell">$39,500</div>
+                                        <div class="excel-cell">$44,000</div>
+                                        <div class="excel-cell">$162,500</div>
+                                        <div class="excel-cell" style="color:green;">+8%</div>
+                                        <div class="excel-cell"></div>
+                                        <div class="excel-cell"></div>
+
+                                        <div class="excel-cell row-num">4</div>
+                                        <div class="excel-cell">Flour Basic</div>
+                                        <div class="excel-cell">Indonesia</div>
+                                        <div class="excel-cell">$62,000</div>
+                                        <div class="excel-cell">$58,000</div>
+                                        <div class="excel-cell">$65,000</div>
+                                        <div class="excel-cell">$71,000</div>
+                                        <div class="excel-cell">$256,000</div>
+                                        <div class="excel-cell" style="color:green;">+15%</div>
+                                        <div class="excel-cell"></div>
+                                        <div class="excel-cell"></div>
+
+                                        <div class="excel-cell row-num">5</div>
+                                        <div class="excel-cell">Semolina</div>
+                                        <div class="excel-cell">Philippines</div>
+                                        <div class="excel-cell">$28,000</div>
+                                        <div class="excel-cell">$31,000</div>
+                                        <div class="excel-cell">$29,500</div>
+                                        <div class="excel-cell">$35,000</div>
+                                        <div class="excel-cell">$123,500</div>
+                                        <div class="excel-cell" style="color:green;">+18%</div>
+                                        <div class="excel-cell"></div>
+                                        <div class="excel-cell"></div>
+                                    </div>
+                                </div>
+                                <div class="excel-copilot-panel" id="excelPanel">
+                                    <div class="copilot-panel-header">
+                                        <img src="data:image/png;base64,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">
+                                        <span>Copilot</span>
+                                    </div>
+                                    <div class="copilot-panel-greeting">What are we solving today?</div>
+                                    <div class="copilot-panel-input">
+                                        <span>+</span>
+                                        <span>Message Copilot</span>
+                                        <span style="margin-left:auto;">🎤</span>
+                                    </div>
+                                    <div class="copilot-panel-suggestions">
+                                        <div class="copilot-suggestion-item">Analyze this workbook and give me interesting data insights</div>
+                                        <div class="copilot-suggestion-item">Teach me something about Excel</div>
+                                        <div class="copilot-suggestion-item">Tell me best practices for data cleansing</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="callout arrow-down" id="callout2" style="top: 10%; right: 12%;">
+                            1️⃣ Click Copilot
+                        </div>
+                        <div class="callout arrow-left" id="callout2b" style="top: 40%; right: 2%;">
+                            2️⃣ Type prompt here
+                        </div>
+                    </div>
+                    <div class="prompt-result-panel">
+                        <div class="panel-section" id="prompt2">
+                            <div class="panel-section-header">
+                                <div class="panel-icon prompt">✎</div>
+                                <span class="panel-title">Your Prompt</span>
+                            </div>
+                            <div class="panel-label">Type in Copilot panel:</div>
+                            <div class="prompt-text">"Analyze this sales data and identify which product-region has highest growth. Create a summary chart."</div>
+                        </div>
+                        <div class="panel-section" id="result2">
+                            <div class="panel-section-header">
+                                <div class="panel-icon result">✓</div>
+                                <span class="panel-title">Copilot's Response</span>
+                            </div>
+                            <div class="result-text">
+                                <h4>📊 Sales Analysis Complete</h4>
+                                <p>🏆 <strong>Top Performer:</strong></p>
+                                <p>Semolina - Philippines shows highest YoY growth at <strong>+18%</strong></p>
+                                <p><strong>Insights:</strong></p>
+                                <ul>
+                                    <li>Indonesia leads in volume ($256K)</li>
+                                    <li>Q4 strongest across all regions</li>
+                                    <li>All products trending positive</li>
+                                </ul>
+                                <p>📈 <em>Chart added to Sheet2</em></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App 3: PowerPoint -->
+            <div class="app-panel" id="app3">
+                <div class="app-header">
+                    <div class="app-icon" style="background: var(--ppt-orange);">P</div>
+                    <span class="app-name">Microsoft PowerPoint</span>
+                </div>
+                <div class="app-content">
+                    <div class="screenshot-container">
+                        <div class="app-mockup ppt-mockup">
+                            <div class="app-titlebar">
+                                <div class="window-controls">
+                                    <div class="window-btn close"></div>
+                                    <div class="window-btn min"></div>
+                                    <div class="window-btn max"></div>
+                                </div>
+                                <span>📊 Q4_Presentation.pptx - PowerPoint</span>
+                            </div>
+                            <div class="ribbon-tabs" style="background: var(--ppt-orange);">
+                                <div class="ribbon-tab active">Home</div>
+                                <div class="ribbon-tab">Insert</div>
+                                <div class="ribbon-tab">Design</div>
+                                <div class="ribbon-tab">Transitions</div>
+                                <div class="ribbon-tab">Animations</div>
+                            </div>
+                            <div class="ribbon-toolbar">
+                                <div class="tool-group">
+                                    <div class="tool-btn">New Slide ▼</div>
+                                    <div class="tool-btn">Layout ▼</div>
+                                </div>
+                                <div class="tool-group">
+                                    <div class="tool-btn">Designer</div>
+                                </div>
+                                <div class="copilot-btn" id="pptCopilotBtn">
+                                    <img src="data:image/png;base64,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">
+                                    Copilot
+                                </div>
+                            </div>
+                            <div class="ppt-main">
+                                <div class="ppt-slides-panel">
+                                    <div class="ppt-thumb active">
+                                        <div class="ppt-thumb-num">1</div>
+                                        <div class="ppt-thumb-title">Title Slide</div>
+                                    </div>
+                                    <div class="ppt-thumb">
+                                        <div class="ppt-thumb-num">2</div>
+                                        <div class="ppt-thumb-title">Overview</div>
+                                    </div>
+                                    <div class="ppt-thumb">
+                                        <div class="ppt-thumb-num">3</div>
+                                        <div class="ppt-thumb-title">Data</div>
+                                    </div>
+                                    <div class="ppt-thumb">
+                                        <div class="ppt-thumb-num">4</div>
+                                        <div class="ppt-thumb-title">Summary</div>
+                                    </div>
+                                </div>
+                                <div class="ppt-slide-area">
+                                    <div class="ppt-current-slide">
+                                        <div class="ppt-slide-title">Q4 Business Review</div>
+                                        <div class="ppt-slide-subtitle">Interflour Group Performance</div>
+                                    </div>
+                                </div>
+                                <div class="ppt-copilot-panel" id="pptPanel">
+                                    <div class="copilot-panel-header">
+                                        <img src="data:image/png;base64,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">
+                                        <span>Copilot</span>
+                                    </div>
+                                    <div style="padding:12px;font-size:0.7rem;color:#666;">What would you like to create?</div>
+                                    <div class="copilot-panel-input" style="margin:0 12px;">Create a presentation about...</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="callout arrow-down" id="callout3" style="top: 10%; left: 42%;">
+                            1️⃣ Click Copilot
+                        </div>
+                    </div>
+                    <div class="prompt-result-panel">
+                        <div class="panel-section" id="prompt3">
+                            <div class="panel-section-header">
+                                <div class="panel-icon prompt">✎</div>
+                                <span class="panel-title">Your Prompt</span>
+                            </div>
+                            <div class="panel-label">Type in Copilot panel:</div>
+                            <div class="prompt-text">"Create a 5-slide presentation: executive summary, regional performance, top products, challenges, and Q1 outlook."</div>
+                        </div>
+                        <div class="panel-section" id="result3">
+                            <div class="panel-section-header">
+                                <div class="panel-icon result">✓</div>
+                                <span class="panel-title">Copilot's Response</span>
+                            </div>
+                            <div class="result-text">
+                                <h4>📑 5 Slides Created</h4>
+                                <ul>
+                                    <li>Slide 1: Executive Summary</li>
+                                    <li>Slide 2: Regional Performance</li>
+                                    <li>Slide 3: Top Products</li>
+                                    <li>Slide 4: Challenges</li>
+                                    <li>Slide 5: Q1 Outlook</li>
+                                </ul>
+                                <p>✨ <em>Professional design applied</em></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App 4: Word -->
+            <div class="app-panel" id="app4">
+                <div class="app-header">
+                    <div class="app-icon" style="background: var(--word-blue);">W</div>
+                    <span class="app-name">Microsoft Word</span>
+                </div>
+                <div class="app-content">
+                    <div class="screenshot-container">
+                        <div class="app-mockup word-mockup">
+                            <div class="app-titlebar">
+                                <div class="window-controls">
+                                    <div class="window-btn close"></div>
+                                    <div class="window-btn min"></div>
+                                    <div class="window-btn max"></div>
+                                </div>
+                                <span>📝 Project_Proposal.docx - Word</span>
+                            </div>
+                            <div class="ribbon-tabs" style="background: var(--word-blue);">
+                                <div class="ribbon-tab active">Home</div>
+                                <div class="ribbon-tab">Insert</div>
+                                <div class="ribbon-tab">Design</div>
+                                <div class="ribbon-tab">Layout</div>
+                                <div class="ribbon-tab">Review</div>
+                            </div>
+                            <div class="ribbon-toolbar">
+                                <div class="tool-group">
+                                    <div class="tool-btn">B</div>
+                                    <div class="tool-btn">I</div>
+                                    <div class="tool-btn">U</div>
+                                </div>
+                                <div class="tool-group">
+                                    <div class="tool-btn">Calibri ▼</div>
+                                    <div class="tool-btn">11 ▼</div>
+                                </div>
+                                <div class="copilot-btn" id="wordCopilotBtn">
+                                    <img src="data:image/png;base64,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">
+                                    Copilot
+                                </div>
+                            </div>
+                            <div class="word-main">
+                                <div class="word-document">
+                                    <div class="word-doc-title">Project Expansion Proposal</div>
+                                    <div class="word-doc-heading">1. Executive Summary</div>
+                                    <div class="word-doc-line w90"></div>
+                                    <div class="word-doc-line w80"></div>
+                                    <div class="word-doc-line w90"></div>
+                                    <div class="word-doc-heading">2. Budget Overview</div>
+                                    <div class="word-doc-line w80"></div>
+                                    <div class="word-doc-line w70"></div>
+                                    <div class="word-doc-line w90"></div>
+                                    <div class="word-doc-heading">3. Timeline</div>
+                                    <div class="word-doc-line w60"></div>
+                                    <div class="word-doc-line w80"></div>
+                                </div>
+                                <div class="word-copilot-panel" id="wordPanel">
+                                    <div class="copilot-panel-header">
+                                        <img src="data:image/png;base64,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">
+                                        <span>Copilot</span>
+                                    </div>
+                                    <div style="padding:12px;font-size:0.7rem;color:#666;">Ask me to write, rewrite, or summarize...</div>
+                                    <div class="copilot-panel-input" style="margin:0 12px;">Describe what you want to write...</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="callout arrow-down" id="callout4" style="top: 10%; left: 38%;">
+                            1️⃣ Click Copilot
+                        </div>
+                    </div>
+                    <div class="prompt-result-panel">
+                        <div class="panel-section" id="prompt4">
+                            <div class="panel-section-header">
+                                <div class="panel-icon prompt">✎</div>
+                                <span class="panel-title">Your Prompt</span>
+                            </div>
+                            <div class="panel-label">Type in Copilot panel:</div>
+                            <div class="prompt-text">"Summarize this proposal into 3 bullet points focusing on budget, timeline, and expected ROI."</div>
+                        </div>
+                        <div class="panel-section" id="result4">
+                            <div class="panel-section-header">
+                                <div class="panel-icon result">✓</div>
+                                <span class="panel-title">Copilot's Response</span>
+                            </div>
+                            <div class="result-text">
+                                <h4>📝 Executive Summary</h4>
+                                <ul>
+                                    <li><strong>Budget:</strong> $2.5M over 18 months</li>
+                                    <li><strong>Timeline:</strong> Phase 1 by Q2, full rollout Q4</li>
+                                    <li><strong>ROI:</strong> 23% efficiency gain, payback 14 months</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App 5: Teams - Meeting Recap View -->
+            <div class="app-panel" id="app5">
+                <div class="app-header">
+                    <div class="app-icon" style="background: var(--teams-purple);">T</div>
+                    <span class="app-name">Microsoft Teams</span>
+                </div>
+                <div class="app-content">
+                    <div class="screenshot-container">
+                        <div class="app-mockup teams-mockup">
+                            <div class="app-titlebar">
+                                <div class="window-controls">
+                                    <div class="window-btn close"></div>
+                                    <div class="window-btn min"></div>
+                                    <div class="window-btn max"></div>
+                                </div>
+                                <span>Microsoft Teams</span>
+                            </div>
+                            <div class="teams-header">
+                                <span class="teams-meeting-icon">📅</span>
+                                <span class="teams-meeting-title">BI Weekly Catch Up - Business & ITS</span>
+                                <div class="teams-tabs">
+                                    <div class="teams-tab">Chat</div>
+                                    <div class="teams-tab">Shared</div>
+                                    <div class="teams-tab active">Recap</div>
+                                    <div class="teams-tab">Q&A</div>
+                                </div>
+                                <div class="teams-header-actions">
+                                    <div class="teams-join-btn">Join</div>
+                                    <div class="teams-header-icon">👥 11</div>
+                                    <div class="teams-header-icon" id="teamsCopilotBtn">
+                                        <img src="data:image/png;base64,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" style="width:20px;height:20px;">
+                                    </div>
+                                    <div class="teams-header-icon">🔍</div>
+                                </div>
+                            </div>
+                            <div class="teams-main">
+                                <div class="teams-meeting-card">
+                                    <div class="teams-card-date">Yesterday 10:47 AM • Meeting ended: 53m 9s</div>
+                                    <div class="teams-card-header">
+                                        <div class="teams-card-title">BI Weekly Catch Up - Business & ITS</div>
+                                    </div>
+                                    <div class="teams-card-info">
+                                        <div class="teams-card-stat">👥 11 speakers</div>
+                                        <div class="teams-card-stat">@ 1 mention</div>
+                                        <div class="teams-card-stat">✓ 7 tasks</div>
+                                    </div>
+                                    <div class="teams-card-actions">
+                                        <div class="teams-transcript-btn">📄 Transcript</div>
+                                        <div class="teams-recap-btn" id="teamsRecapBtn">View recap</div>
+                                    </div>
+                                </div>
+                                <div class="teams-meeting-card">
+                                    <div class="teams-card-date">Monday, November 17 • Meeting ended: 1h 7m</div>
+                                    <div class="teams-card-header">
+                                        <div class="teams-card-title">BI Weekly Catch Up - Business & ITS</div>
+                                    </div>
+                                    <div class="teams-card-info">
+                                        <div class="teams-card-stat">👥 11 speakers</div>
+                                        <div class="teams-card-stat">@ 3 mentions</div>
+                                        <div class="teams-card-stat">✓ 8 tasks</div>
+                                    </div>
+                                    <div class="teams-card-actions">
+                                        <div class="teams-transcript-btn">📄 Transcript</div>
+                                        <div class="teams-recap-btn">View recap</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="callout arrow-down" id="callout5" style="top: 38%; right: 25%;">
+                            1️⃣ Click View recap
+                        </div>
+                        <div class="callout arrow-down" id="callout5b" style="top: 5%; right: 12%;">
+                            2️⃣ Copilot for more questions
+                        </div>
+                    </div>
+                    <div class="prompt-result-panel">
+                        <div class="panel-section" id="prompt5">
+                            <div class="panel-section-header">
+                                <div class="panel-icon prompt">✎</div>
+                                <span class="panel-title">How to Use</span>
+                            </div>
+                            <div class="panel-label">Steps:</div>
+                            <div class="prompt-text">
+                                <strong>Step 1:</strong> Enable Recording during meeting<br><br>
+                                <strong>Step 2:</strong> After meeting, go to Recap tab and click "View recap"<br><br>
+                                <strong>Step 3:</strong> Click Copilot icon (top right) to ask questions like:<br>
+                                "What action items were discussed with owners?"
+                            </div>
+                        </div>
+                        <div class="panel-section" id="result5">
+                            <div class="panel-section-header">
+                                <div class="panel-icon result">✓</div>
+                                <span class="panel-title">What You'll See</span>
+                            </div>
+                            <div class="result-text">
+                                <h4>📋 Meeting Recap Includes:</h4>
+                                <ul>
+                                    <li><strong>AI Summary</strong> - Key discussion points</li>
+                                    <li><strong>Action Items</strong> - Tasks with owners</li>
+                                    <li><strong>Transcript</strong> - Full meeting record</li>
+                                    <li><strong>Mentions</strong> - Who was @mentioned</li>
+                                </ul>
+                                <p>💡 <em>Use Copilot icon for custom questions</em></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App 6: Outlook - With Both Summarize AND Copilot -->
+            <div class="app-panel" id="app6">
+                <div class="app-header">
+                    <div class="app-icon" style="background: var(--outlook-blue);">O</div>
+                    <span class="app-name">Microsoft Outlook</span>
+                </div>
+                <div class="app-content">
+                    <div class="screenshot-container">
+                        <div class="app-mockup outlook-mockup">
+                            <div class="app-titlebar">
+                                <div class="window-controls">
+                                    <div class="window-btn close"></div>
+                                    <div class="window-btn min"></div>
+                                    <div class="window-btn max"></div>
+                                </div>
+                                <span>📧 Outlook</span>
+                                <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
+                                    <div id="outlookCopilotBtn" style="cursor:pointer;">
+                                        <img src="data:image/png;base64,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" style="width:20px;height:20px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ribbon-tabs" style="background: var(--outlook-blue);">
+                                <div class="ribbon-tab active">Home</div>
+                                <div class="ribbon-tab">Send/Receive</div>
+                                <div class="ribbon-tab">View</div>
+                            </div>
+                            <div class="ribbon-toolbar">
+                                <div class="tool-btn">New Email</div>
+                                <div class="tool-btn">Reply</div>
+                                <div class="tool-btn">Forward</div>
+                            </div>
+                            <div class="outlook-main">
+                                <div class="outlook-folders">
+                                    <div class="outlook-folder active">
+                                        <span class="outlook-folder-icon">📥</span>
+                                        Inbox
+                                        <span class="outlook-folder-count">12</span>
+                                    </div>
+                                    <div class="outlook-folder"><span class="outlook-folder-icon">📤</span> Sent Items</div>
+                                    <div class="outlook-folder"><span class="outlook-folder-icon">📝</span> Drafts</div>
+                                    <div class="outlook-folder"><span class="outlook-folder-icon">⭐</span> Flagged</div>
+                                </div>
+                                <div class="outlook-list">
+                                    <div class="outlook-email-item selected">
+                                        <div class="outlook-email-sender">Ahmad Rizal</div>
+                                        <div class="outlook-email-subject">Re: Q4 Budget Review - Action Required</div>
+                                        <div class="outlook-email-preview">Following up on our discussion...</div>
+                                    </div>
+                                    <div class="outlook-email-item">
+                                        <div class="outlook-email-sender">Lisa Wong</div>
+                                        <div class="outlook-email-subject">Supplier Contract Update</div>
+                                        <div class="outlook-email-preview">Please review the attached...</div>
+                                    </div>
+                                    <div class="outlook-email-item">
+                                        <div class="outlook-email-sender">David Chen</div>
+                                        <div class="outlook-email-subject">Meeting Notes</div>
+                                        <div class="outlook-email-preview">Here are the key points...</div>
+                                    </div>
+                                </div>
+                                <div class="outlook-reading">
+                                    <div class="outlook-reading-header">
+                                        <div class="outlook-reading-subject">Re: Q4 Budget Review - Action Required</div>
+                                        <div class="outlook-reading-meta">
+                                            <div class="outlook-sender-avatar">AR</div>
+                                            <div class="outlook-sender-details">
+                                                <div class="outlook-sender-name">Ahmad Rizal</div>
+                                                <div class="outlook-sender-email">ahmad.rizal@interflour.com</div>
+                                            </div>
+                                            <div class="outlook-reading-actions">
+                                                <div class="outlook-action-btn outlook-summarize-btn" id="outlookSummarizeBtn">
+                                                    <img src="data:image/png;base64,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">
+                                                    Summarize
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="outlook-reading-body">
+                                        <p>Hi team,</p>
+                                        <p>Following up on our discussion yesterday regarding the Q4 budget allocation. I've reviewed the proposals from each department and have some concerns about the timeline...</p>
+                                        <p>Key points to address: vendor contracts, resource allocation, and the hiring freeze impact on our delivery schedule.</p>
+                                        <p>Please review and share your thoughts by Friday.</p>
+                                    </div>
+                                </div>
+                                <div class="outlook-copilot-panel" id="outlookPanel">
+                                    <div class="copilot-panel-header">
+                                        <img src="data:image/png;base64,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">
+                                        <span>Copilot</span>
+                                    </div>
+                                    <div class="outlook-copilot-summary">
+                                        <div class="outlook-summary-title">
+                                            <img src="data:image/png;base64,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" style="width:16px;height:16px;">
+                                            Get a quick summary
+                                        </div>
+                                        <div class="outlook-summary-content">
+                                            Click to generate an AI summary of this email thread.
+                                        </div>
+                                    </div>
+                                    <div class="outlook-copilot-prompt">
+                                        Ask Copilot about this email...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="callout arrow-down" id="callout6" style="top: 0%; right: 5%;">
+                            1️⃣ Copilot icon (top right)
+                        </div>
+                        <div class="callout arrow-left" id="callout6b" style="top: 28%; right: 2%;">
+                            2️⃣ Summarize button
+                        </div>
+                        <div class="callout arrow-left" id="callout6c" style="top: 55%; right: 2%;">
+                            3️⃣ Ask questions here
+                        </div>
+                    </div>
+                    <div class="prompt-result-panel">
+                        <div class="panel-section" id="prompt6">
+                            <div class="panel-section-header">
+                                <div class="panel-icon prompt">✎</div>
+                                <span class="panel-title">Two Ways to Use Copilot</span>
+                            </div>
+                            <div class="panel-label">Option 1 - Summarize Button:</div>
+                            <div class="prompt-text" style="margin-bottom:8px;">Click "Summarize" for quick email summary</div>
+                            <div class="panel-label">Option 2 - Custom Prompt:</div>
+                            <div class="prompt-text">"Extract key discussion points and formulate action plan with owner and deadline for each item."</div>
+                        </div>
+                        <div class="panel-section" id="result6">
+                            <div class="panel-section-header">
+                                <div class="panel-icon result">✓</div>
+                                <span class="panel-title">Copilot's Response</span>
+                            </div>
+                            <div class="result-text">
+                                <h4>📧 Email Analysis</h4>
+                                <p><strong>Key Points:</strong></p>
+                                <ul>
+                                    <li>Q4 budget needs 8% adjustment</li>
+                                    <li>Vendor contract renewal pending</li>
+                                    <li>Hiring freeze impacts timeline</li>
+                                </ul>
+                                <p><strong>Action Plan:</strong></p>
+                                <table>
+                                    <tr><th>Action</th><th>Owner</th><th>Due</th></tr>
+                                    <tr><td>Revise budget</td><td>Ahmad</td><td>Dec 6</td></tr>
+                                    <tr><td>Vendor terms</td><td>Lisa</td><td>Dec 10</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="takeaway-bar" id="takeaway">
+            <span class="takeaway-label">💡 Remember:</span>
+            <span class="takeaway-text">
+                Find <span class="hl"><img src="data:image/png;base64,UklGRoQNAABXRUJQVlA4WAoAAAAgAAAA0wAAwwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgglgsAAJBAAJ0BKtQAxAA+USaPRSOiIZXpjCw4BQSkveewcmp81TvVDA6ZP9Z+WXtt3F/M/j35LcbjvTNT6Lv5X9w/KL2t/ab5iH62dSbzM/r16zn+u9Xn7QewB/Rf7Z1s3oW/tx6c3tH/uF6Vt0qr0fPJdGH4tQurt3anq1tahtk1JFf+Wy0ZYPppYrFIVGitmGfE7xq2y8hUy6AmKsunY+1rNnpGFy773HrsSdZttXvTWJnaU5sMOGHLGXoc/IfKx0PMpd3F80ZHMDYC3p0+SWuTapyMqCgSAiVG9xPHanQxXz2tjOIe/8LfjN3SXssrYi+mu0i6TOen34q4SLtkOSlIF0tQjr7q3bgIa+m8Tjs2n9C+6HittprFtGS9zXnYdFD4t0XTVVym9c57OJ7xS3yjGy7TnK2W0CXMQTVBhAR9H9cGtST3+4eSE/Cz0RJYt1H++4+XfAU0haD//mXZP8c47muxbqQqbL9nZoyConn4d+F5mwGjFHUmM5PQSHjS/WlCdDvBfUN12Cp6YMM/Q9BWYiXRpi9UU6lxqM9VaIyJT//4vM7/+mtYJfnfkk1RqKIMlozusgzHX7niSxt/yTWVUvrPL+F4JnK0K3zimwLqKFceOZP50kUrZltmvldsR2jvCOuCRktVQHY7V0vfwePlruCZ13sFBVhit3f52kf8RMSpvj4ponSlTPHcTOiCAAD+/WuSFPGzYFGw2Io2mcCeZn0Y9dsB7Z2gDZB0ZHfKZpp6zIkr+Lf+PYqLmTmh2z1RvQKWwEbKHn3nv7e+WATE29zv9C2bar1S/wE1az3RH4FJcqDCQQlt67ew2N6HEmUHtT9/axhgiJ2c8lAe7KHfJZ9AUTcUyXqWLnWBzJkeuA74nxN7/N3aghc/9o7kiDpbSnrv4bjUUE2SuS0PiXThLYxWqXIeLQYRRn+ZwhizoDU78Rc/GiFnDjNj0JRlgmKq5MH7XY+YbPlqujdS/LMAACCiUky4i8M2H+1n1y3LLrHKe4igsB/EW34Zo5HNTxceVIYw0NEIbNwgxsy4QpnsQEfA5GnjwHZXABbILlswT+FAl9XFnLA47viSfo+++hJsahIepYwRVvPCY173jypiEyEkldy1lEUtU6+7xmG83yJRAAZ36Kp8ve0IOmNb3sFVzvmRcDql6X6LJHfrJxViK0938WuWy7JJZkjj3lhMBRK9gsmQlPpcEK4w0oWZ88Mt87uvtQhK3cAF/Cbm+tfOIPOV4207nIgmpA1/TnP059iV08A9EaAGFSrWxN32crOqsrRvsYuaPyTzRjQblzZJlGpo11qA01VMZYDbWtM7v98o81WBf2Eijap8IwEyFQp/zEAD6MID3cJGELQ0wySwOd861ueLXb3PbHCahKiyxHtUzrjLG03EcwBvIqTluU40UC4VZmatuD//03yxL0cw15EVjDP/dL8iduq8ANNC9cAuT54JEObtbyta++nXMql4xWnLbj8RxUIcdeE7BRTwil6oMAmFjJ4aDaxiwNwuIXXTM9a0L+snNoqglTIYt5eN3rosbUpwPd3gF9hnElxS8iWC2RRiq+8OqzBxDK+/HlUV8g+q8/rpJrH6r4dcOCTC3T/krhdzFoi5b8Nn2ynw2SDeX10fNpHlMZnZQNiq/KuWPqINoqSrS4kqHM4V5r8FuZAh0zG5/BWChTA0K6fSafIQF1wYhOz85+lY7mJS/L3/kHTIfOm+AM+aI/g7VPCso3fKdzISJs+rUILln6pHGaRgNpm/hgBuxzswFuKQayAoLlmGzc4y8k79zl37yLSZ3Hw4d92yERgTXtCshWNcFnQaMVEGZkhhyuaaXk/CNi4ivhA9hc1rD0L2dcjai9cb5//KvJuOkI+XPz0qnEnVVeTKsi+HK1HXVGc15NLAY40fwYuokJekmuAGM5BTDg+/Nd/i7O6gpmhydMruXSDPpUPB3wwt8WF6zVEtigDRkC60Vss5piL/zbOHoyfdUry2uBTXWNTEme33g1Ut7Bmr0p4yPQ0FAlnbinpsCEDdyxfDOB1xYKBfuQhgRPB4uh/3w9ptOxBTIrES2T63bL6W0CrFK/VSrC8Odu4zOmm7NTxf+eysDZtbvUelqoJQ3IPCv2CFGgOqutGaTrJxeTf/esOybNgQHUJurx3GbYCQMjfySSHN/QpeVcNSA77zL2Vu2GBZZO2wxeYPjPfWP5/u8Ea+OHklsetOs6IhfeOz40xABl2nlNc5aS9KFV1v5VF5akF+0ZZxa2GEWFj7rfxq/1O8eJXiwijhZwg9p76CJUV73oiuuJK07HRQGMTTfQlvGK1ZjuogoAZzLJlWVCayW/sGtPjT+Oath6/C0FoinMkaqGLa1TrLcwrttpzMhlyO70Jbh5c88DdhLSo/ruzkDIuQeRvvRfliwSf6yhDJyP93zWMibQD9pTv8OYc3hAbstzhuPT/yUwbwdq7DgSQtLaMZxbep8woL9wPPX3j+OS7idZwKmLpyuEh68vRyXBMQlAI7S6TqY6zXOoQfwN6BRK58583uqjU9VuwuB6PopvSVygZwCtf8nYHTh1klqGY69EZwpkntxmipJIX5J3U3Mt7ugSMggLfJVwiWYGtF5SFqTqiX8PH5iHhcHbu0sX/r4wixz8ggMP7/3ryjAKc3QgKuhTtkpoZZkWqLMz0X2hOx15kGdyWuCI4XV10gVefklQpLchWFdzTOg8JAOxdwfGiNx9Hn6RX6UQeJC3jmyw2JqxryBJM33JMrERt+xhazp/tpbLqT5SM2QWuPgtpXn2yZyIIGNjbW4nOnLFJDVclssjwIPmFjty+G3VOf6l23CjSzW662Hd77pb26lpw7u/eROok2VJAj/zRMgiFS93v/qsstPR+28YUMIOBCN4exX/csmbv9Z7/Sem1/waZQZ0jI80sU8DzH7iDVn5U5gFD++p1W6qRjqybsMsQCEZTPLwZoaKYqPZKV2jnNidgu+WHhCpowGbstB/X078N+9G3zpsNmbg6lYGWCXB9WNoo8g8grTCTkHtc6CRX2ITbXpsGhQOXbHeI9BCfZD/xPjz7Yrl1kGg640DgsY2UQUERQBvJdHQvU0cRnQsNHrZAngnmj/NgZF5q284tArX1SL1Se7G9nvgpGAMRRaDQGAHRV9i4v99jnAeIkgfZ+Y5pMvIvvrgtT5r8crUW12gFes7IwN1AKLKVHwKJvvv6z2/DmA10t6Buztrg5MxNS4wN57CSBIBhtfQNL0oa4eAYAvfC/I2PvzuKK73qIP8hstMtFSoIRwidvIF5VakGbhFq9BouuR7rrC3ghA3Y2zSbdvqIDPKYpF8wCXmijisHh+FV7lWX2HXwTsMjSjeu9Rq5b6A49umvWQ1hy4AADtHA1CVj2Qr6eEanPkhGNz/kmReh47STOowv9TIdWF8puPiUbw/slWrJue5f/DAlUwQ0s7MEZ5I1BkxrQ+C5s8sc2ZrOvyXTHw/5BVXWRthIOqQ0r3Sx5uKfatMTdE5WNObBrPxZ7W8eZ21+dcczMhsxHTgMDiXOG9GE8uydnNL24Itj7j/FVcQd9+qNgADKf3XAlo22xjLAgK/Nj05pycG3YRT72GTpTYhO2aL+TUsN97HH9bV2EL2Zhcdk5Y8YgMw93o0ylBqC5oQEcUJ5hspYZsf9vatBphTxwUEel85T+793wZd9+57XjfU158FDDo7nX9j745bo0RTHyCE3Aj7suHOGt/axoEWTCGv/cQspBby/pg0EBDzw1GAcKExQbIG6RFCWnDPUj4MT0rftkzizGxOUZOVgKtE5HHIzz/eicDQ33RXOleo0u/DdHKVtU+HB0ACD2Hf86+P3lP/goDBO9Mvvi9FgCmg0QdYQ+w/8biVuYMXofDAKXr9O5eviD6KzD2lQd+lNe0qhEyPhBj4LlB8BZValx3Fz8rZSr3ZH6tMoD6QDBneOkfo6gCPnh1Y1jILEAAAAAAAAA" style="width:14px;height:14px;vertical-align:middle;"> Copilot</span> in toolbar → Type clear prompt → Get results!
+            </span>
+        </div>
+    </main>
+
+    <script>
+        const steps = [
+            { narration: "Welcome to IFG Learning Hub. Learn exactly where to find the Copilot prompt in each Microsoft 365 app, with example prompts and results.", text: "Learn where to find <span class='highlight'>Copilot Prompt</span> in each M365 app." },
+            { narration: "In M365 Copilot at copilot.microsoft.com, the prompt box labeled 'Message Copilot' is in the center. Type your request here, like asking to summarize meeting notes with action items.", text: "In <span class='highlight'>M365 Copilot</span>: Type in 'Message Copilot' box in center." },
+            { narration: "In Excel, click the Copilot button in the ribbon toolbar. A panel opens on the right. Type your prompt here to analyze data, create charts, or get insights.", text: "In <span class='highlight'>Excel</span>: Click Copilot → Type in side panel." },
+            { narration: "In PowerPoint, click Copilot in the ribbon. The panel lets you create presentations, add slides, or redesign content. Describe what you want to create.", text: "In <span class='highlight'>PowerPoint</span>: Click Copilot → Describe what to create." },
+            { narration: "In Word, find Copilot in the Home ribbon. Use it to summarize documents, rewrite text, or draft new content based on your instructions.", text: "In <span class='highlight'>Word</span>: Click Copilot → Summarize or rewrite." },
+            { narration: "In Teams, first enable recording during meetings. After the meeting ends, go to the Recap tab and click 'View recap'. The Copilot icon in the top right lets you ask additional questions about the meeting.", text: "In <span class='highlight'>Teams</span>: Enable recording → View recap → Use Copilot for questions." },
+            { narration: "In Outlook, there are two ways to use Copilot. First, the Summarize button appears when reading emails for quick summaries. Second, click the Copilot icon in the top right corner to open a panel where you can ask custom questions about the email thread.", text: "In <span class='highlight'>Outlook</span>: Use Summarize button OR Copilot icon for custom prompts." },
+            { narration: "Remember: Look for the colorful Copilot icon in each app's toolbar or ribbon. Click it, type a clear prompt, and get actionable results quickly.", text: "Find <span class='highlight'>Copilot</span> icon → Type prompt → Get results!" }
+        ];
+
+        let isPlaying = false;
+        let speechSynth = window.speechSynthesis;
+        let selectedVoice = null;
+        let voicesLoaded = false;
+
+        const els = {
+            progressFill: document.getElementById('progressFill'),
+            stepLabel: document.getElementById('stepLabel'),
+            narrationText: document.getElementById('narrationText'),
+            playBtn: document.getElementById('playBtn'),
+            stopBtn: document.getElementById('stopBtn'),
+            resetBtn: document.getElementById('resetBtn'),
+            audioIndicator: document.getElementById('audioIndicator'),
+            audioStatus: document.getElementById('audioStatus'),
+            takeaway: document.getElementById('takeaway')
+        };
+
+        const apps = [1,2,3,4,5,6].map(i => document.getElementById('app' + i));
+        const prompts = [1,2,3,4,5,6].map(i => document.getElementById('prompt' + i));
+        const results = [1,2,3,4,5,6].map(i => document.getElementById('result' + i));
+        
+        const panels = {
+            excel: document.getElementById('excelPanel'),
+            ppt: document.getElementById('pptPanel'),
+            word: document.getElementById('wordPanel'),
+            outlook: document.getElementById('outlookPanel')
+        };
+
+        function loadVoices() {
+            return new Promise((resolve) => {
+                let voices = speechSynth.getVoices();
+                if (voices.length > 0) { voicesLoaded = true; resolve(voices); return; }
+                speechSynth.onvoiceschanged = () => { voices = speechSynth.getVoices(); voicesLoaded = true; resolve(voices); };
+                setTimeout(() => { voices = speechSynth.getVoices(); voicesLoaded = true; resolve(voices); }, 1000);
+            });
+        }
+
+        function findBestVoice(voices) {
+            const preferred = ['Microsoft Zira', 'Google UK English Female', 'Samantha', 'Karen', 'Victoria'];
+            for (const name of preferred) {
+                const found = voices.find(v => v.name.includes(name));
+                if (found) return found;
+            }
+            return voices.find(v => v.lang.startsWith('en')) || voices[0];
+        }
+
+        function speak(text) {
+            return new Promise(async (resolve) => {
+                if (!isPlaying) { resolve(); return; }
+                speechSynth.cancel();
+                if (!voicesLoaded) { const voices = await loadVoices(); selectedVoice = findBestVoice(voices); }
+                if (!selectedVoice) { selectedVoice = findBestVoice(speechSynth.getVoices()); }
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                utterance.volume = 1;
+                if (selectedVoice) utterance.voice = selectedVoice;
+
+                utterance.onstart = () => { els.audioIndicator.classList.add('speaking'); els.audioStatus.textContent = 'Speaking...'; };
+                utterance.onend = () => { els.audioIndicator.classList.remove('speaking'); els.audioStatus.textContent = 'Audio Ready'; resolve(); };
+                utterance.onerror = () => { els.audioIndicator.classList.remove('speaking'); resolve(); };
+                setTimeout(() => speechSynth.speak(utterance), 100);
+            });
+        }
+
+        function updateProgress(step) {
+            els.progressFill.style.width = (step / 8) * 100 + '%';
+            els.stepLabel.textContent = `Step ${step} of 8`;
+        }
+
+        function updateNarration(step) {
+            els.narrationText.innerHTML = steps[step - 1].text;
+        }
+
+        function showApp(index) {
+            apps.forEach((app, i) => {
+                if (i === index) app.classList.add('active');
+                else app.classList.remove('active');
+            });
+        }
+
+        function hideAllCallouts() {
+            document.querySelectorAll('.callout').forEach(c => c.classList.remove('visible'));
+        }
+
+        function showCallout(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('visible');
+        }
+
+        function hideAllPromptResults() {
+            prompts.forEach(p => p && p.classList.remove('visible'));
+            results.forEach(r => r && r.classList.remove('visible'));
+        }
+
+        async function playAnimation() {
+            if (isPlaying) return;
+            isPlaying = true;
+            els.playBtn.classList.add('hidden');
+            els.stopBtn.classList.remove('hidden');
+            els.resetBtn.disabled = true;
+            resetVisuals();
+
+            if (!selectedVoice) { const voices = await loadVoices(); selectedVoice = findBestVoice(voices); }
+
+            // Step 1: Intro
+            updateProgress(1);
+            updateNarration(1);
+            await speak(steps[0].narration);
+            await delay(400);
+            if (!isPlaying) return;
+
+            // Step 2: M365 Copilot
+            updateProgress(2);
+            updateNarration(2);
+            showApp(0);
+            await delay(500);
+            showCallout('callout1');
+            await delay(300);
+            prompts[0].classList.add('visible');
+            await delay(600);
+            results[0].classList.add('visible');
+            await speak(steps[1].narration);
+            if (!isPlaying) return;
+
+            // Step 3: Excel
+            updateProgress(3);
+            updateNarration(3);
+            hideAllCallouts();
+            hideAllPromptResults();
+            showApp(1);
+            await delay(500);
+            showCallout('callout2');
+            await delay(400);
+            panels.excel.classList.add('visible');
+            await delay(300);
+            showCallout('callout2b');
+            prompts[1].classList.add('visible');
+            await delay(600);
+            results[1].classList.add('visible');
+            await speak(steps[2].narration);
+            if (!isPlaying) return;
+
+            // Step 4: PowerPoint
+            updateProgress(4);
+            updateNarration(4);
+            hideAllCallouts();
+            hideAllPromptResults();
+            showApp(2);
+            await delay(500);
+            showCallout('callout3');
+            await delay(400);
+            panels.ppt.classList.add('visible');
+            prompts[2].classList.add('visible');
+            await delay(600);
+            results[2].classList.add('visible');
+            await speak(steps[3].narration);
+            if (!isPlaying) return;
+
+            // Step 5: Word
+            updateProgress(5);
+            updateNarration(5);
+            hideAllCallouts();
+            hideAllPromptResults();
+            showApp(3);
+            await delay(500);
+            showCallout('callout4');
+            await delay(400);
+            panels.word.classList.add('visible');
+            prompts[3].classList.add('visible');
+            await delay(600);
+            results[3].classList.add('visible');
+            await speak(steps[4].narration);
+            if (!isPlaying) return;
+
+            // Step 6: Teams
+            updateProgress(6);
+            updateNarration(6);
+            hideAllCallouts();
+            hideAllPromptResults();
+            showApp(4);
+            await delay(500);
+            showCallout('callout5');
+            await delay(600);
+            showCallout('callout5b');
+            prompts[4].classList.add('visible');
+            await delay(600);
+            results[4].classList.add('visible');
+            await speak(steps[5].narration);
+            if (!isPlaying) return;
+
+            // Step 7: Outlook
+            updateProgress(7);
+            updateNarration(7);
+            hideAllCallouts();
+            hideAllPromptResults();
+            showApp(5);
+            await delay(500);
+            showCallout('callout6');
+            await delay(400);
+            showCallout('callout6b');
+            await delay(400);
+            panels.outlook.classList.add('visible');
+            showCallout('callout6c');
+            prompts[5].classList.add('visible');
+            await delay(600);
+            results[5].classList.add('visible');
+            await speak(steps[6].narration);
+            if (!isPlaying) return;
+
+            // Step 8: Takeaway
+            updateProgress(8);
+            updateNarration(8);
+            els.takeaway.classList.add('visible');
+            await speak(steps[7].narration);
+
+            finishPlaying();
+        }
+
+        function finishPlaying() {
+            isPlaying = false;
+            els.playBtn.innerHTML = '▶ Play Again';
+            els.playBtn.classList.remove('hidden');
+            els.stopBtn.classList.add('hidden');
+            els.resetBtn.disabled = false;
+        }
+
+        function stopPlaying() {
+            isPlaying = false;
+            speechSynth.cancel();
+            els.audioIndicator.classList.remove('speaking');
+            els.audioStatus.textContent = 'Stopped';
+            els.playBtn.innerHTML = '▶ Resume';
+            els.playBtn.classList.remove('hidden');
+            els.stopBtn.classList.add('hidden');
+            els.resetBtn.disabled = false;
+        }
+
+        function resetVisuals() {
+            apps.forEach(app => app.classList.remove('active'));
+            hideAllCallouts();
+            hideAllPromptResults();
+            Object.values(panels).forEach(panel => panel && panel.classList.remove('visible'));
+            els.takeaway.classList.remove('visible');
+        }
+
+        function reset() {
+            isPlaying = false;
+            speechSynth.cancel();
+            els.audioIndicator.classList.remove('speaking');
+            els.audioStatus.textContent = 'Audio Ready';
+            resetVisuals();
+            updateProgress(0);
+            els.narrationText.innerHTML = "Click <span class='highlight'>Play</span> to learn where to find the Copilot prompt in each Microsoft 365 app.";
+            els.stepLabel.textContent = 'Step 0 of 8';
+            els.progressFill.style.width = '0%';
+            els.playBtn.innerHTML = '▶ Play';
+            els.playBtn.classList.remove('hidden');
+            els.stopBtn.classList.add('hidden');
+            els.resetBtn.disabled = false;
+        }
+
+        function delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+        els.playBtn.addEventListener('click', playAnimation);
+        els.stopBtn.addEventListener('click', stopPlaying);
+        els.resetBtn.addEventListener('click', reset);
+        window.addEventListener('load', async () => { const voices = await loadVoices(); selectedVoice = findBestVoice(voices); });
+    </script>
+</body>
+</html>
